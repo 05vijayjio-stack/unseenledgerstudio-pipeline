@@ -1,0 +1,112 @@
+"""Upload a rendered Short to a named channel, PRIVATE only.
+
+Nothing here can make a video public; going public stays a separate,
+owner-approved step. Blobby World keeps the owner's rule (pipeline/upload_policy.py):
+private and made for kids. Other channels use the render's own made_for_kids flag.
+
+Usage: python shorts/upload_short.py REQUEST_JSON RENDER_DIR RECORD_DIR
+  REQUEST_JSON  channel/uploads/<name>.json  {"id": "s001", "channel": "Gus Asks Why"}
+  RENDER_DIR    folder holding <id>/<id>.mp4 and <id>/metadata.json
+  RECORD_DIR    folder where uploads/<name>.json records the result (skip if present)
+Env: YT_TOKEN_JSON (Blobby World sign-in); ALL_SECRETS (the repo secrets as JSON,
+holding YT_TOKEN_<CHANNEL> for every other channel, set by shorts/connect_channel.py).
+"""
+import json
+import os
+import sys
+from pathlib import Path
+
+from google.oauth2.credentials import Credentials
+from google.auth.transport.requests import Request
+from googleapiclient.discovery import build
+from googleapiclient.http import MediaFileUpload
+
+PRIVACY = "private"
+
+
+BLOBBY = "blobbyworld"
+
+
+def norm(s: str) -> str:
+    return s.lower().replace(" ", "")
+
+
+def status_block(made_for_kids: bool = True) -> dict:
+    return {"privacyStatus": PRIVACY, "selfDeclaredMadeForKids": bool(made_for_kids),
+            "containsSyntheticMedia": True}
+
+
+def secret_name(channel: str) -> str:
+    return "YT_TOKEN_" + "".join(ch if ch.isalnum() else "_" for ch in channel.upper())
+
+
+def channel_creds(channel: str):
+    """Blobby World uses YT_TOKEN_JSON; every other channel uses the repo secret
+    YT_TOKEN_<CHANNEL> that shorts/connect_channel.py stored."""
+    if BLOBBY in norm(channel):
+        raw = os.environ.get("YT_TOKEN_JSON")
+    else:
+        raw = json.loads(os.environ.get("ALL_SECRETS", "{}")).get(secret_name(channel))
+    if not raw:
+        raise SystemExit(f"no upload access saved for {channel} ({secret_name(channel)})")
+    return Credentials.from_authorized_user_info(json.loads(raw))
+
+
+def main(req_path: str, render_dir: str, record_dir: str) -> int:
+    req = json.loads(Path(req_path).read_text())
+    vid_id = req["id"]
+    want_channel = req.get("channel", "Blobby World")
+    record = Path(record_dir) / "uploads" / f"{Path(req_path).stem}.json"
+    if record.exists():
+        print(f"{vid_id}: already uploaded ({json.loads(record.read_text()).get('video_id')}), skipping")
+        return 0
+
+    video = Path(render_dir) / vid_id / f"{vid_id}.mp4"
+    meta = json.loads((Path(render_dir) / vid_id / "metadata.json").read_text())
+    if not video.exists():
+        print(f"missing render {video}")
+        return 1
+
+    creds = channel_creds(want_channel)
+    if not creds.valid:
+        creds.refresh(Request())
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+    me = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
+    names = [c["snippet"]["title"] for c in me]
+    print("signed-in channel(s):", names)
+    if not any(norm(want_channel) in norm(n) for n in names):
+        print(f"refusing: token is not for {want_channel}")
+        return 2
+
+    blobby = BLOBBY in norm(want_channel)
+    mfk = True if blobby else bool(meta.get("made_for_kids", False))
+    tag = req.get("hashtag") or "#" + "".join(w.capitalize() for w in want_channel.split())
+    extra = " ".join("#" + "".join(w.capitalize() for w in t.split()) for t in meta.get("tags", [])[:3])
+    desc = meta["description"].rstrip() + f"\n\n#Shorts {tag} {extra}".rstrip()
+    body = {
+        "snippet": {"title": meta["title"][:100], "description": desc,
+                    "tags": meta.get("tags", []), "categoryId": "27"},
+        "status": status_block(mfk),
+    }
+    assert body["status"]["privacyStatus"] == "private"
+    media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+    request = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    response = None
+    while response is None:
+        _, response = request.next_chunk()
+    video_id = response["id"]
+
+    got = yt.videos().list(part="status,snippet", id=video_id).execute()["items"][0]
+    st = got["status"]
+    out = {"id": vid_id, "video_id": video_id, "channel": names,
+           "title": got["snippet"]["title"], "privacy": st.get("privacyStatus"),
+           "made_for_kids": st.get("madeForKids"), "upload_status": st.get("uploadStatus")}
+    print(json.dumps(out, indent=1))
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text(json.dumps(out, indent=1))
+    return 0 if out["privacy"] == "private" else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:4]))
