@@ -1,0 +1,80 @@
+"""GitHub-max / Claude-min pipeline (owner, 2026-12-14).
+
+Muse's ONLY daily job: generate 2 logical animation scenes (rule 23) + script JSON,
+push them to inbox/ in this repo, trigger the workflow. GitHub Actions does everything
+else: narration (Kokoro 0.92), captions, stitching, upload, schedule 6:30 p.m. ET,
+record, analytics. Old code-drawn emoji pipeline stays kill-switched in run_daily.py.
+
+inbox/latest.json: {id, date, title, description, tags, lines:[...],
+  scenes:[{file, seconds, caption}], publish_time_et:"18:30"}
+Scene files live beside it in inbox/. Exactly one Short per date: record file
+inbox/done-<date>.json blocks re-upload.
+"""
+from __future__ import annotations
+import datetime as dt, json, subprocess, sys
+from pathlib import Path
+from zoneinfo import ZoneInfo
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tts import say  # noqa: E402
+import numpy as np, soundfile as sf  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+INBOX = ROOT / "inbox"
+
+def main() -> int:
+    spec = json.loads((INBOX / "latest.json").read_text())
+    date = spec["date"]; record = INBOX / f"done-{date}.json"
+    if record.exists():
+        print(f"{date} already done, one Short/day — skipping"); return 0
+    work = ROOT / "daily" / date; work.mkdir(parents=True, exist_ok=True)
+    # narration (GitHub load)
+    parts, spans, t = [], [], 0.0
+    for line in spec["lines"]:
+        a = say(line, voice="af_heart", speed=0.92)
+        spans.append((t, t + len(a) / 24000)); t += len(a) / 24000 + 0.3
+        parts.append(np.concatenate([a, np.zeros(int(0.3 * 24000), dtype=a.dtype)]))
+    sf.write(work / "narration.wav", np.concatenate(parts), 24000)
+    total = t - 0.3
+    # stitch scenes + captions (GitHub load)
+    inputs, filt = [], []
+    for i, sc in enumerate(spec["scenes"]):
+        inputs += ["-i", str(INBOX / sc["file"])]
+        filt.append(f"[{i}:v]trim=0:{sc['seconds']},setpts=PTS-STARTPTS,scale=1080:1920,fps=30[v{i}]")
+    concat = "".join(f"[v{i}]" for i in range(len(spec["scenes"])))
+    caps = ""
+    for sc, (a, b) in zip(spec["scenes"], spans):
+        txt = sc["caption"].replace("'", "").replace(":", " -")
+        caps += (f",drawtext=text='{txt}':fontsize=66:fontcolor=white:borderw=6:bordercolor=black"
+                 f":x=(w-text_w)/2:y=180:enable='between(t\\,{a:.2f}\\,{b:.2f})'")
+    filt.append(f"{concat}concat=n={len(spec['scenes'])}:v=1:a=0{caps}[v]")
+    out = work / "final.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-i", str(work / "narration.wav"),
+                    "-filter_complex", ";".join(filt), "-map", "[v]", "-map",
+                    f"{len(spec['scenes'])}:a", "-t", f"{total:.2f}", "-c:v", "libx264",
+                    "-pix_fmt", "yuv420p", "-c:a", "aac", str(out)], check=True)
+    # upload + schedule (GitHub load), reusing channel token plumbing
+    from upload_short import channel_creds
+    from google.auth.transport.requests import Request
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+    creds = channel_creds("Gus Asks Why")
+    if not creds.valid: creds.refresh(Request())
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    hh, mm = map(int, spec.get("publish_time_et", "18:30").split(":"))
+    when = dt.datetime.fromisoformat(date).replace(hour=hh, minute=mm, tzinfo=ZoneInfo("America/New_York"))
+    body = {"snippet": {"title": spec["title"][:100], "description": spec["description"],
+                        "tags": spec.get("tags", []), "categoryId": "27"},
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False,
+                       "containsSyntheticMedia": True,
+                       "publishAt": when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}}
+    req = yt.videos().insert(part="snippet,status", body=body,
+                             media_body=MediaFileUpload(str(out), mimetype="video/mp4", resumable=True))
+    resp = None
+    while resp is None: _, resp = req.next_chunk()
+    record.write_text(json.dumps({"date": date, "video_id": resp["id"],
+                                  "publish_at_et": when.isoformat()}, indent=1))
+    print(f"scheduled https://youtube.com/shorts/{resp['id']} at {when.isoformat()}")
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
