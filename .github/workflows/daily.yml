@@ -1,0 +1,29 @@
+name: daily Gus Asks Why Short
+on:
+  push:
+    paths: ["inbox/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q kokoro-onnx soundfile numpy google-api-python-client google-auth
+      - name: Narration, stitch, upload, schedule
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: python -m shorts.daily.claude_inbox
+      - name: Commit one-per-day record
+        run: |
+          git config user.name "gus-pipeline"
+          git config user.email "actions@github.com"
+          git add inbox/done-*.json || true
+          git diff --cached --quiet || git commit -m "record today's Short"
+          git push || true
