@@ -49,7 +49,7 @@ def channel_creds(channel: str):
         raw = json.loads(os.environ.get("ALL_SECRETS", "{}")).get(secret_name(channel))
     if not raw:
         raise SystemExit(f"no upload access saved for {channel} ({secret_name(channel)})")
-    return Credentials.from_authorized_user_info(json.loads(raw))
+    return Credentials.from_authorized_user_info(json.loads(raw.lstrip("\ufeff")))
 
 
 def main(req_path: str, render_dir: str, record_dir: str) -> int:
