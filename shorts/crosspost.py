@@ -76,7 +76,7 @@ def enabled(sec: dict) -> tuple[bool, str]:
 def caption(rec: dict) -> str:
     title = rec.get("title", "")
     url = f"https://youtube.com/shorts/{rec['video_id']}" if rec.get("video_id") else ""
-    return (f"{title}\n\nWhat should Gus ask next? Comment your question!\n"
+    return (f"{title}\n\nWhat should Gus ask next? Comment your question!\n{url}\n"
             f"#GusAsksWhy #shorts #scienceforkids #didyouknow #facts").strip()
 
 
@@ -120,6 +120,8 @@ def instagram_reel(sec: dict, video: Path, text: str, ig_user_id: str | None = N
     c = requests.post(f"{GRAPH}/{ig}/media", data={"media_type": "REELS", "upload_type": "resumable",
                                                    "caption": text, "share_to_feed": "true", "access_token": tok},
                       timeout=60).json()
+    if "id" not in c or "uri" not in c:
+        raise RuntimeError(f"Instagram container failed for ig {ig}: {str(c)[:300]}")
     cid = c["id"]
     requests.post(c["uri"], headers={"Authorization": f"OAuth {tok}", "offset": "0",
                                      "file_size": str(video.stat().st_size)},
@@ -138,7 +140,10 @@ def instagram_reel(sec: dict, video: Path, text: str, ig_user_id: str | None = N
     return pub["id"]
 
 
-BUFFER_GQL = "https://api.buffer.com/graphql"
+# Buffer GraphQL endpoint is https://api.buffer.com (no /graphql path), and it
+# takes a personal API key from publish.buffer.com/settings/api as Bearer auth.
+# Legacy REST OAuth access tokens are rejected here as "Access token is not valid".
+BUFFER_GQL = "https://api.buffer.com"
 
 
 def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
@@ -173,7 +178,9 @@ def buffer_post(sec: dict, rec: dict, text: str) -> dict[str, str]:
                     pid = (((res.get("data") or {}).get("createPost") or {}).get("post") or {}).get("id")
                     if pid:
                         posted[f"buffer_{svc}"] = pid
-        except Exception:
+        except Exception as e:
+            # Name the secret (never its value) so a dead token is diagnosable.
+            print(f"buffer {k} failed: {e}")
             continue
     return posted
 
