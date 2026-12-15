@@ -93,6 +93,17 @@ def main() -> int:
                              media_body=MediaFileUpload(str(out), mimetype="video/mp4", resumable=True))
     resp = None
     while resp is None: _, resp = req.next_chunk()
+    # Cross-post everywhere (owner 2026-12-14): Facebook + Instagram via Meta,
+    # X + Pinterest (+Threads) via Buffer. Secrets in this repo's GitHub Secrets.
+    try:
+        import os as _os
+        _os.environ["CROSSPOST_ENABLED"] = "1"
+        from crosspost import main as _xpost
+        _rec = work / "record.json"
+        _rec.write_text(json.dumps({"video_id": resp["id"], "title": spec["title"], "privacy": "public"}))
+        _xpost([str(out), str(_rec)])
+    except Exception as e:
+        print(f"crosspost failed (YouTube schedule kept): {e}")
     record.write_text(json.dumps({"date": date, "video_id": resp["id"],
                                   "publish_at_et": when.isoformat()}, indent=1))
     print(f"scheduled https://youtube.com/shorts/{resp['id']} at {when.isoformat()}")
