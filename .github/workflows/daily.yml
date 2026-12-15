@@ -19,7 +19,8 @@ jobs:
       - name: Narration, stitch, upload, schedule
         env:
           ALL_SECRETS: ${{ toJSON(secrets) }}
-        run: python -m shorts.daily.claude_inbox
+        run: |
+          if [ -f inbox/crosspost.json ]; then python shorts/crosspost_now.py; else python -m shorts.daily.claude_inbox; fi
       - name: Commit one-per-day record
         run: |
           git config user.name "gus-pipeline"
