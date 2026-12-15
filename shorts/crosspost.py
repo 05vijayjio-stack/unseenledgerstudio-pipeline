@@ -84,6 +84,8 @@ def facebook_reel(sec: dict, video: Path, text: str) -> str:
     page, tok = sec["META_PAGE_ID"], sec["META_PAGE_TOKEN"]
     start = requests.post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": tok},
                           timeout=60).json()
+    if "video_id" not in start:
+        raise RuntimeError(f"Facebook reel start failed: {str(start)[:300]}")
     vid = start["video_id"]
     requests.post(start["upload_url"], headers={"Authorization": f"OAuth {tok}", "offset": "0",
                                                 "file_size": str(video.stat().st_size)},
@@ -189,18 +191,29 @@ def main(argv: list[str]) -> int:
     text = caption(rec)
     out: dict = {}
     if sec.get("META_PAGE_ID") and sec.get("META_PAGE_TOKEN"):
-        out["facebook"] = facebook_reel(sec, video, text)
-        ig_id = resolve_ig_user_id(sec)
-        if ig_id:
-            vid = rec.get("video_id", "")
-            ok_ig, why_ig = can_post_instagram(vid)
-            if ok_ig:
-                out["instagram"] = instagram_reel(sec, video, text, ig_user_id=ig_id)
-                record_instagram_post(vid)
+        try:
+            out["facebook"] = facebook_reel(sec, video, text)
+        except Exception as e:
+            print(f"facebook failed: {e}")
+        try:
+            ig_id = resolve_ig_user_id(sec)
+            if ig_id:
+                vid = rec.get("video_id", "")
+                ok_ig, why_ig = can_post_instagram(vid)
+                if ok_ig:
+                    out["instagram"] = instagram_reel(sec, video, text, ig_user_id=ig_id)
+                    record_instagram_post(vid)
+                else:
+                    print(f"skip instagram: {why_ig}")
             else:
-                print(f"skip instagram: {why_ig}")
+                print("skip instagram: no IG user id resolved")
+        except Exception as e:
+            print(f"instagram failed: {e}")
     if sec.get("BUFFER_GUS_TOKEN") or sec.get("BUFFER_ACCOUNT_1_TOKEN") or sec.get("BUFFER_ACCOUNT_2_TOKEN"):
-        out.update(buffer_post(sec, rec, text))
+        try:
+            out.update(buffer_post(sec, rec, text))
+        except Exception as e:
+            print(f"buffer failed: {e}")
     print(json.dumps(out))
     return 0
 
