@@ -21,8 +21,30 @@ import numpy as np, soundfile as sf  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 INBOX = ROOT / "inbox"
 
+
+def excitement_gate(spec):
+    """HARD GATE (owner 2026-12-14): excitement meter >=9/10 or do not upload.
+    Hook question /2, build-up /2, BOOM reveal /2, adventure words /2,
+    learned-greatness+loop /2. Same Gus face reference required in scene prompts (context)."""
+    lines = spec["lines"]; text = " ".join(lines).lower(); score = 0; why = []
+    if "?" in lines[0] and any(w in text for w in ("do you know", "why", "how")): score += 2
+    else: why.append("hook must pose a question")
+    if "..." in text or "pushes" in text or "wait" in text: score += 2
+    else: why.append("no build-up tension before reveal")
+    if any(w in text for w in ("boom", "pop!", "burst")): score += 2
+    else: why.append("no BOOM reveal")
+    if any(w in text for w in ("explosion", "hiding", "secret", "magic", "tiny bomb", "adventure")): score += 2
+    else: why.append("no adventure/wow words")
+    if any(w in text for w in ("now you know", "secret", "you are eating", "tell")): score += 2
+    else: why.append("no learned-greatness payoff")
+    print(f"excitement meter: {score}/10 {why}")
+    if score < 9:
+        raise SystemExit(f"EXCITEMENT GATE FAILED {score}/10: {why} — rewrite, do not upload")
+    return score
+
 def main() -> int:
     spec = json.loads((INBOX / "latest.json").read_text())
+    excitement_gate(spec)
     date = spec["date"]; record = INBOX / f"done-{date}.json"
     if record.exists():
         print(f"{date} already done, one Short/day — skipping"); return 0
