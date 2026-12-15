@@ -3,6 +3,10 @@ on:
   push:
     paths: ["inbox/**"]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: daily or crosspost
+        default: daily
 permissions:
   contents: write
 jobs:
@@ -20,7 +24,7 @@ jobs:
         env:
           ALL_SECRETS: ${{ toJSON(secrets) }}
         run: |
-          if [ -f inbox/crosspost.json ]; then python shorts/crosspost_now.py; else python -m shorts.daily.claude_inbox; fi
+          if [ "${{ inputs.mode }}" = "crosspost" ]; then python shorts/crosspost_now.py; else python -m shorts.daily.claude_inbox; fi
       - name: Commit one-per-day record
         run: |
           git config user.name "gus-pipeline"
