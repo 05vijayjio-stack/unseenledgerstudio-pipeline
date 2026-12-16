@@ -1,0 +1,43 @@
+name: auto Gus Asks Why Short (Gemini scenes, no human)
+on:
+  schedule:
+    - cron: "0 12 * * *"      # 7 AM ET: pick topic, draw scenes, narrate, upload, schedule 6:30 PM ET
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: make or probe (probe only lists the key's image models)
+        default: make
+permissions:
+  contents: write
+concurrency: auto-short
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q kokoro-onnx soundfile numpy google-api-python-client google-auth requests
+      - name: Probe Gemini image models
+        if: ${{ inputs.mode == 'probe' }}
+        env: {ALL_SECRETS: "${{ toJSON(secrets) }}"}
+        run: python shorts/gemini_scenes.py --probe
+      - name: Pick topic, draw scenes, check, narrate, upload, schedule
+        if: ${{ inputs.mode != 'probe' }}
+        env: {ALL_SECRETS: "${{ toJSON(secrets) }}"}
+        run: |
+          python topics/next.py
+          python shorts/gemini_scenes.py
+          python -m shorts.daily.claude_inbox
+      - name: Commit the day's Short
+        if: ${{ always() && inputs.mode != 'probe' }}
+        run: |
+          git config user.name "gus-pipeline"
+          git config user.email "actions@github.com"
+          git add topics/NEXT.json inbox/latest.json inbox/scene*.mp4 inbox/scene1_ref.png inbox/done-*.json || true
+          git diff --cached --quiet || git commit -m "auto Short: Gemini scenes + record [skip ci]"
+          git push || true
