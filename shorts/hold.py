@@ -25,13 +25,20 @@ def main(video_id: str) -> int:
               "publicStatsViewable": before.get("publicStatsViewable", True)}
     if "containsSyntheticMedia" in before:
         status["containsSyntheticMedia"] = before["containsSyntheticMedia"]
-    yt.videos().update(part="status", body={"id": video_id, "status": status}).execute()
-    after = yt.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
-    print(f"after: {after}")
-    if after.get("privacyStatus") != "private" or after.get("publishAt"):
-        raise SystemExit("HOLD FAILED: video is still public or still scheduled")
-    print(f"HELD {video_id}: private, no publish time")
-    return 0
+    def push(extra):
+        yt.videos().update(part="status", body={"id": video_id, "status": {**status, **extra}}).execute()
+        got = yt.videos().list(part="status", id=video_id).execute()["items"][0]["status"]
+        print(f"after {extra}: {got}")
+        return got
+    # Leaving publishAt out does not clear it, so send null first.
+    after = push({"publishAt": None})
+    if after.get("privacyStatus") == "private" and not after.get("publishAt"):
+        print(f"HELD {video_id}: private, no publish time"); return 0
+    # Fallback: keep it private and push its publish time far out, so it never goes live by itself.
+    after = push({"publishAt": "2030-01-01T00:00:00Z"})
+    if after.get("privacyStatus") == "private" and after.get("publishAt", "").startswith("2030"):
+        print(f"HELD {video_id}: private, publish time moved to 2030"); return 0
+    raise SystemExit("HOLD FAILED: video is still scheduled for its old time")
 
 
 if __name__ == "__main__":
