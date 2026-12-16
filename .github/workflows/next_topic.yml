@@ -1,0 +1,19 @@
+name: pick next Gus Asks Why topic
+on:
+  schedule:
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python topics/next.py
+      - run: |
+          git config user.name "gus-pipeline"
+          git config user.email "actions@github.com"
+          git add topics/NEXT.json
+          git diff --cached --quiet || git commit -m "next topic"
+          git push || true
