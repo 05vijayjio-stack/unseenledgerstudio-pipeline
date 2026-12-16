@@ -1,1 +1,34 @@
-{"id": "onion-2026-12-16", "date": "2026-12-16", "title": "Do you know why onions make you cry?", "description": "Why do onions make you cry? Cutting one releases a sneaky gas that floats to your eyes. Your tears burst out to wash it away!\nNew why, every day. #Shorts #Why #Onion #ScienceForKids", "tags": ["onion", "why", "science for kids"], "lines": ["Do you know why onions make you cry? A sneaky invisible gas is hiding inside!", "When you cut it, the gas escapes... floats up... and tickles your eyes! Your eyes fight back fast!", "Then BOOM! Tears burst out to wash it away! Now you know the secret - your tears are tiny superheroes!"], "scenes": [{"file": "scene1.mp4", "seconds": 6, "caption": "Do you know why onions make you cry?"}, {"file": "scene2.mp4", "seconds": 7, "caption": "The gas tickles your eyes!"}, {"file": "scene2.mp4", "seconds": 6, "caption": "BOOM! Tears to the rescue!"}], "publish_time_et": "18:30"}
+{
+ "id": "sloth-poop-2026-12-16",
+ "date": "2026-12-16",
+ "title": "Why do sloths climb down just to poop?",
+ "description": "Do you know why sloths climb all the way down a tree just to poop?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "sloth",
+  "animals",
+  "why"
+ ],
+ "lines": [
+  "Do you know why sloths climb all the way down a tree just to poop? Secret adventure!",
+  "Once a week, a sloth creeps down... slowly... to the ground. Its most dangerous trip!",
+  "Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 6,
+   "caption": "Why climb down to poop?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Once a week... sloooowly"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 6,
+   "caption": "BOOM! Mystery poop!"
+  }
+ ],
+ "publish_time_et": "18:30"
+}
