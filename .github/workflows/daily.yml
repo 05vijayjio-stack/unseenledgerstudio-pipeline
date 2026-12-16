@@ -5,8 +5,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: daily or crosspost
+        description: daily, crosspost or hold
         default: daily
+      video_id:
+        description: video id for hold mode
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -24,7 +27,9 @@ jobs:
         env:
           ALL_SECRETS: ${{ toJSON(secrets) }}
         run: |
-          if [ "${{ inputs.mode }}" = "crosspost" ]; then python shorts/crosspost_now.py; else python -m shorts.daily.claude_inbox; fi
+          if [ "${{ inputs.mode }}" = "crosspost" ]; then python shorts/crosspost_now.py
+          elif [ "${{ inputs.mode }}" = "hold" ]; then python shorts/hold.py "${{ inputs.video_id }}"
+          else python -m shorts.daily.claude_inbox; fi
       - name: Commit one-per-day record
         run: |
           git config user.name "gus-pipeline"
