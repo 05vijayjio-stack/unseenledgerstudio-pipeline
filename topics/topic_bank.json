@@ -1,0 +1,122 @@
+{
+ "_note": "Ranked from the channel's own winners (Nov 30-Dec 8: ~1K-1.3K views): clever reasons behind everyday things, weird animal tricks, strange visuals. Not already posted. Dec 16.",
+ "approved": [
+  {
+   "rank": 2,
+   "id": "sloth-poop",
+   "title": "Why do sloths climb all the way down just to poop?",
+   "pattern": "weird animal habit",
+   "like": "wombat cubes 1.3K"
+  },
+  {
+   "id": "bombardier-beetle",
+   "why": "explosion reveal, weird animal defense"
+  },
+  {
+   "rank": 3,
+   "id": "horned-lizard-blood",
+   "title": "How does a horned lizard squirt blood from its eyes?",
+   "pattern": "animal trick",
+   "like": "toad/beetle 1K"
+  },
+  {
+   "rank": 1,
+   "id": "airplane-window-hole",
+   "title": "Why is there a tiny hole in airplane windows?",
+   "pattern": "clever everyday reason",
+   "like": "airplane wing tips 1K"
+  },
+  {
+   "id": "pistol-shrimp",
+   "why": "explosion reveal, rare ocean fact"
+  },
+  {
+   "rank": 4,
+   "id": "hippo-red-sweat",
+   "title": "Why does hippo sweat look red?",
+   "pattern": "strange visual",
+   "like": "Death Valley rocks 1K"
+  },
+  {
+   "rank": 6,
+   "id": "archerfish",
+   "title": "How does an archerfish shoot bugs out of the air?",
+   "pattern": "animal trick",
+   "like": "rattlesnake/rat 968"
+  },
+  {
+   "rank": 5,
+   "id": "manhole-round",
+   "title": "Why are manhole covers round?",
+   "pattern": "clever everyday reason",
+   "like": "port/starboard 1.3K"
+  },
+  {
+   "rank": 7,
+   "id": "jeans-tiny-pocket",
+   "title": "Why do jeans have a tiny pocket?",
+   "pattern": "clever everyday reason",
+   "like": "wrinkly fingers 1.2K"
+  },
+  {
+   "rank": 8,
+   "id": "keyboard-f-j-bumps",
+   "title": "Why do F and J have little bumps?",
+   "pattern": "clever everyday reason"
+  },
+  {
+   "rank": 9,
+   "id": "fly-rubs-hands",
+   "title": "Why do flies rub their hands together?",
+   "pattern": "weird animal habit"
+  }
+ ],
+ "blocked": [
+  "onion",
+  "starfish",
+  "eiffel",
+  "golden gate",
+  "statue of liberty",
+  "pentagon",
+  "carsick",
+  "reading in a car",
+  "popcorn",
+  "fog",
+  "storm cloud",
+  "hail",
+  "lightning",
+  "solar flare",
+  "stars twinkle",
+  "space black",
+  "astronaut",
+  "paper cut",
+  "fever",
+  "pins and needles",
+  "twitch",
+  "ears pop",
+  "water bear",
+  "wood frog",
+  "fire ant",
+  "quicksand",
+  "uluru",
+  "stomach acid",
+  "golf ball",
+  "chameleon",
+  "yawn",
+  "microwave",
+  "airplane wing",
+  "flamingo",
+  "death valley",
+  "old faithful",
+  "petrified",
+  "wrinkl",
+  "roller coaster",
+  "wombat",
+  "port and starboard",
+  "lighthouse",
+  "rattlesnake",
+  "toad",
+  "ocean glow",
+  "star-nosed mole"
+ ]
+}

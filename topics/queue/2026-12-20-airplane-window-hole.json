@@ -1,0 +1,34 @@
+{
+ "id": "airplane-window-hole-2026-12-20",
+ "date": "2026-12-20",
+ "title": "Do you know why airplane windows have a tiny hole?",
+ "description": "Do you know why airplane windows have a tiny hole?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "airplane window",
+  "breather hole",
+  "why"
+ ],
+ "lines": [
+  "Do you know why airplane windows have a tiny hole? It is a secret safety trick!",
+  "Wait... the window is really three panes. The hole lets air slip between them so only the outer pane takes the push.",
+  "Pop! No foggy glass, no cracked middle pane. Now you know why that tiny hole is your best friend in the sky!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 6,
+   "caption": "A tiny hole... on purpose?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Three panes, one tiny hole"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 6,
+   "caption": "Pop! Clear and safe!"
+  }
+ ],
+ "publish_time_et": "18:30"
+}

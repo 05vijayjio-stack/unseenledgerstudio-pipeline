@@ -1,0 +1,34 @@
+{
+ "id": "horned-lizard-blood-2026-12-19",
+ "date": "2026-12-19",
+ "title": "Do you know which lizard squirts blood from its eyes?",
+ "description": "Do you know which lizard can squirt blood out of its eyes?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "horned lizard",
+  "animals",
+  "why"
+ ],
+ "lines": [
+  "Do you know which lizard can squirt blood out of its eyes? It is hiding a secret weapon!",
+  "When a coyote gets too close... the horned lizard pushes blood into its eyes... and wait for it...",
+  "Boom! A jet of blood shoots out, and it tastes awful to coyotes. Now you know the wildest defense in the desert!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 6,
+   "caption": "A lizard that squirts blood?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Wait for it..."
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 6,
+   "caption": "BOOM! Coyote runs!"
+  }
+ ],
+ "publish_time_et": "18:30"
+}

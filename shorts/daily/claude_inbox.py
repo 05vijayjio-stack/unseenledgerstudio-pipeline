@@ -42,9 +42,22 @@ def excitement_gate(spec):
         raise SystemExit(f"EXCITEMENT GATE FAILED {score}/10: {why} — rewrite, do not upload")
     return score
 
+def topic_gate(spec):
+    """HARD GATE (owner 2026-12-16): rare, high-view topics only. The topic must be on
+    topics/topic_bank.json 'approved' and must not match an already-posted or weak topic."""
+    bank = json.loads((ROOT / "topics" / "topic_bank.json").read_text())
+    text = (spec.get("id", "") + " " + spec["title"]).lower()
+    hit = [b for b in bank["blocked"] if b in text]
+    if hit:
+        raise SystemExit(f"TOPIC GATE FAILED: already posted or weak topic {hit} - pick from topics/topic_bank.json")
+    if not any(t["id"] in spec.get("id", "") for t in bank["approved"]):
+        raise SystemExit("TOPIC GATE FAILED: topic not on topics/topic_bank.json approved list")
+    print("topic gate: ok")
+
 def main() -> int:
     spec = json.loads((INBOX / "latest.json").read_text())
     excitement_gate(spec)
+    topic_gate(spec)
     date = spec["date"]; record = INBOX / f"done-{date}.json"
     if record.exists():
         print(f"{date} already done, one Short/day — skipping"); return 0

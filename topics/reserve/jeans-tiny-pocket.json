@@ -1,0 +1,34 @@
+{
+ "id": "jeans-tiny-pocket-2026-12-23",
+ "date": "2026-12-23",
+ "title": "Do you know why jeans have a tiny pocket?",
+ "description": "Do you know why jeans have that tiny pocket?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "tags": [
+  "jeans",
+  "history",
+  "why"
+ ],
+ "lines": [
+  "Do you know why jeans have that tiny pocket? It is hiding a secret from long ago!",
+  "Over a hundred years ago, cowboys carried pocket watches... and needed a safe little spot for them.",
+  "Boom! The watch pocket was born, and it never left. Now you know what that tiny pocket is really for!"
+ ],
+ "scenes": [
+  {
+   "file": "scene1.mp4",
+   "seconds": 6,
+   "caption": "Why the tiny pocket?"
+  },
+  {
+   "file": "scene2.mp4",
+   "seconds": 7,
+   "caption": "Cowboys and pocket watches"
+  },
+  {
+   "file": "scene3.mp4",
+   "seconds": 6,
+   "caption": "BOOM! The watch pocket!"
+  }
+ ],
+ "publish_time_et": "18:30"
+}
