@@ -1,7 +1,8 @@
 name: auto Gus Asks Why Short (Gemini scenes, no human)
 on:
-  schedule:
-    - cron: "0 12 * * *"      # 7 AM ET: pick topic, draw scenes, narrate, upload, schedule 6:30 PM ET
+  # schedule turned on after the owner's yes to Gemini image cost:
+  # schedule:
+  #   - cron: "0 12 * * *"      # 7 AM ET: pick topic, draw scenes, narrate, upload, schedule 6:30 PM ET
   workflow_dispatch:
     inputs:
       mode:
