@@ -72,9 +72,14 @@ def main() -> int:
     total = t - 0.3
     # stitch scenes + captions (GitHub load)
     inputs, filt = [], []
-    for i, sc in enumerate(spec["scenes"]):
-        inputs += ["-i", str(INBOX / sc["file"])]
-        filt.append(f"[{i}:v]trim=0:{sc['seconds']},setpts=PTS-STARTPTS,scale=1080:1920,fps=30[v{i}]")
+    # Each scene lasts exactly as long as its narration line (loops if the clip is short),
+    # so the picture always matches what Gus is saying and never runs out early.
+    if len(spec["scenes"]) != len(spans):
+        raise SystemExit(f"need one scene per narration line: {len(spec['scenes'])} scenes, {len(spans)} lines")
+    for i, (sc, (a, b)) in enumerate(zip(spec["scenes"], spans)):
+        dur = (spans[i + 1][0] - a) if i + 1 < len(spans) else (b - a)
+        inputs += ["-stream_loop", "-1", "-i", str(INBOX / sc["file"])]
+        filt.append(f"[{i}:v]trim=0:{dur:.2f},setpts=PTS-STARTPTS,scale=1080:1920,fps=30[v{i}]")
     concat = "".join(f"[v{i}]" for i in range(len(spec["scenes"])))
     caps = ""
     for sc, (a, b) in zip(spec["scenes"], spans):
