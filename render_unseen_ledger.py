@@ -7,10 +7,11 @@ Generates a 1080x1920 MP4 with:
   - gTTS voiceover + ffmpeg -14 LUFS loudness normalization
 """
 
+import asyncio
 import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-from gtts import gTTS
+import edge_tts
 
 OUT_DIR = Path("inbox")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -81,7 +82,7 @@ def main() -> None:
         png = render_card(idx, pill, title, val)
         mp3 = OUT_DIR / f"scene_{idx}.mp3"
         mp4 = OUT_DIR / f"scene_{idx}.mp4"
-        gTTS(text=pill, lang="en").save(str(mp3))
+        asyncio.run(edge_tts.Communicate(pill, "en-US-AndrewMultilingualNeural").save(str(mp3)))
         subprocess.run(
             [
                 "ffmpeg", "-y", "-loop", "1", "-i", str(png), "-i", str(mp3),
