@@ -1,4 +1,4 @@
-name: auto Gus Asks Why Short (Gemini scenes, no human)
+name: auto Unseen Ledger Short (Gemini scenes, no human)
 on:
   # schedule turned on after the owner's yes to Gemini image cost:
   # schedule:
@@ -34,11 +34,18 @@ jobs:
           python topics/next.py
           python shorts/gemini_scenes.py
           python -m shorts.daily.claude_inbox
+      - name: Upload rendered Short artifact
+        if: ${{ always() && inputs.mode != 'probe' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: unseenledger-short
+          path: inbox/*.mp4
+          if-no-files-found: ignore
       - name: Commit the day's Short
         if: ${{ always() && inputs.mode != 'probe' }}
         run: |
-          git config user.name "gus-pipeline"
+          git config user.name "unseenledger-pipeline"
           git config user.email "actions@github.com"
-          git add topics/NEXT.json inbox/latest.json inbox/scene*.mp4 inbox/scene1_ref.png inbox/done-*.json || true
-          git diff --cached --quiet || git commit -m "auto Short: Gemini scenes + record [skip ci]"
+          git add topics/NEXT.json inbox/latest.json inbox/scene*.mp4 inbox/done-*.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "auto Short: Unseen Ledger [skip ci]"
           git push || true
