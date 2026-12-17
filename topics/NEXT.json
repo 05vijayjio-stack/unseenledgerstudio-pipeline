@@ -1,37 +1,37 @@
 {
- "id": "sloth-poop-2026-12-16",
- "date": "2026-12-16",
- "title": "Do you know why sloths climb all the way down just to poop?",
- "description": "Do you know why sloths climb all the way down a tree just to poop?\nNew why, every day. #Shorts #Why #ScienceForKids",
+ "title": "Do you know which beetle shoots a boiling explosion from its bottom?",
+ "description": "Do you know which beetle can shoot a boiling explosion out of its bottom?\nNew why, every day. #Shorts #Why #ScienceForKids",
  "tags": [
-  "sloth",
-  "animals",
+  "bombardier beetle",
+  "insects",
   "why"
  ],
  "lines": [
-  "Do you know why sloths climb all the way down a tree just to poop? It is a big secret adventure!",
-  "About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week!",
-  "Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle!"
+  "Do you know which beetle can shoot a boiling explosion out of its bottom? Its secret is two tiny chemical tanks!",
+  "When a frog grabs it... the beetle mixes the two tanks together... and wait for it...",
+  "Boom! A spray as hot as boiling water blasts out, pop pop pop, and the frog spits it out. Now you know the beetle with a built-in cannon!"
  ],
  "scenes": [
   {
    "file": "scene1.mp4",
    "seconds": 6,
-   "caption": "Why climb down to poop?",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know why sloths climb all the way down a tree just to poop? It is a big secret adventure! No text in the picture."
+   "caption": "A beetle that explodes?",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Do you know which beetle can shoot a boiling explosion out of its bottom? Its secret is two tiny chemical tanks! No text in the picture."
   },
   {
    "file": "scene2.mp4",
    "seconds": 7,
-   "caption": "Once a week... sloooowly",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: About once a week, a sloth creeps down... slowly... all the way to the ground. It is the most dangerous trip of its week! No text in the picture."
+   "caption": "Two tanks... mixing...",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: When a frog grabs it... the beetle mixes the two tanks together... and wait for it... No text in the picture."
   },
   {
    "file": "scene3.mp4",
    "seconds": 6,
-   "caption": "BOOM! Mystery poop!",
-   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Then boom! One giant poop at the bottom of its tree. Scientists still argue why. Now you know the weirdest bathroom trip in the jungle! No text in the picture."
+   "caption": "BOOM! Boiling blast!",
+   "scene_prompt": "Gus Asks Why cartoon style, same Gus face every scene, 9:16 vertical, bright pastel, clear motion. Show exactly this: Boom! A spray as hot as boiling water blasts out, pop pop pop, and the frog spits it out. Now you know the beetle with a built-in cannon! No text in the picture."
   }
  ],
- "publish_time_et": "18:30"
+ "publish_time_et": "18:30",
+ "id": "bombardier-beetle-2026-12-17",
+ "date": "2026-12-17"
 }
