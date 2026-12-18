@@ -1,0 +1,74 @@
+name: Unseen Ledger Short (free render, private upload)
+on:
+  push:
+    branches: [main]
+    paths: ["ledger/scripts/**"]
+  schedule:
+    - cron: "0 10 * * *"   # 5 AM ET: render the next script that has not been uploaded yet
+  workflow_dispatch:
+    inputs:
+      script:
+        description: script id to render (blank = next not yet uploaded)
+        default: ""
+permissions:
+  contents: write
+concurrency: unseen-ledger
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick script
+        id: pick
+        run: echo "id=$(python3 ledger/next_script.py '${{ inputs.script }}')" >> "$GITHUB_OUTPUT"
+      - if: steps.pick.outputs.id != ''
+        uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - if: steps.pick.outputs.id != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1
+      - name: Install free tools
+        if: steps.pick.outputs.id != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config
+          pip install -q pycairo cairosvg kokoro-onnx soundfile numpy pillow google-api-python-client google-auth
+      - name: Render (layout and sync checks run inside)
+        if: steps.pick.outputs.id != ''
+        working-directory: ledger
+        run: python make_short.py "scripts/${{ steps.pick.outputs.id }}.json" --out "../renders/${{ steps.pick.outputs.id }}"
+      - name: Quality gate
+        if: steps.pick.outputs.id != ''
+        run: python ledger/gate.py "renders/${{ steps.pick.outputs.id }}"
+      - name: Keep the video as a downloadable artifact
+        if: steps.pick.outputs.id != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pick.outputs.id }}
+          path: |
+            renders/${{ steps.pick.outputs.id }}/*.mp4
+            renders/${{ steps.pick.outputs.id }}/*.json
+            renders/${{ steps.pick.outputs.id }}/contact_sheet.jpg
+      - name: Upload to YouTube as PRIVATE
+        if: steps.pick.outputs.id != ''
+        env:
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+        run: |
+          if ! python3 -c "import json,os,sys; sys.exit(0 if 'YT_TOKEN_UNSEEN_LEDGER' in json.loads(os.environ['ALL_SECRETS']) else 1)"; then
+            echo "::warning::No YT_TOKEN_UNSEEN_LEDGER secret yet, so the video is only saved as an artifact."
+            exit 0
+          fi
+          id="${{ steps.pick.outputs.id }}"
+          mkdir -p renders/req
+          echo "{\"id\": \"$id\", \"channel\": \"Unseen Ledger\", \"hashtag\": \"#UnseenLedger\"}" > "renders/req/$id.json"
+          python -m shorts.upload_short "renders/req/$id.json" renders ledger
+      - name: Record the upload
+        if: steps.pick.outputs.id != ''
+        run: |
+          git config user.name "unseenledger-pipeline"
+          git config user.email "actions@github.com"
+          git add ledger/uploads/*.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Unseen Ledger: record upload [skip ci]"
+          git push || true

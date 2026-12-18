@@ -1,0 +1,172 @@
+{
+ "id": "ul001_costco_hot_dog",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Why Costco's $1.50 Hot Dog Never Goes Up #costco #business",
+ "description": "Costco's hot dog and soda combo has cost $1.50 since the mid-1980s. Costco says it makes little or no money on it. So why keep it? Follow the money.\n\nSources: Costco fiscal 2026 results (membership fees $5.9B, net income $9.2B, 84.1M paid members, 92.3% US and Canada renewal); Craig Jelinek and Jim Sinegal quote as told by Jelinek (2018); NPR, June 2024, on the price and inflation.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "costco",
+  "costco hot dog",
+  "business",
+  "loss leader",
+  "membership",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Costco Q4 and fiscal 2026 results, Sept 2026: membership fee revenue $5,907M, net income $9,226M, 84.1M paid members, renewal 92.3% US and Canada",
+  "NPR, June 3 2024: the $1.50 combo since the mid-1980s; about $4.40 adjusted for inflation",
+  "Craig Jelinek recalling Jim Sinegal, 2018: 'We are losing our rear ends' / 'If you raise the hot dog, I will kill you. Figure it out.'",
+  "Costco hot dog production plants (Tracy, California; Morris, Illinois); switch from Coca-Cola to Pepsi in 2013"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🌭",
+   "tag": "$1.50",
+   "pill": "LOSING OUR REAR ENDS",
+   "stamp": "RAISE IT AND I'LL KILL YOU",
+   "hi": [
+    "$1.50",
+    "kill",
+    "losing"
+   ],
+   "lines": [
+    "Costco's CEO once said they were losing their rear ends on this $1.50 hot dog.",
+    "The co-founder's reply? Raise it, and I'll kill you."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "SAME PRICE FOR 40 YEARS",
+   "left": {
+    "value": "$1.50",
+    "label": "HOT DOG + SODA",
+    "num": 1.5,
+    "emoji": "🌭"
+   },
+   "right": {
+    "value": "$4+",
+    "label": "WITH INFLATION",
+    "num": 4.4,
+    "emoji": "📈"
+   },
+   "hi": [
+    "$1.50",
+    "$4"
+   ],
+   "lines": [
+    "A hot dog and a soda: $1.50, for about 40 years.",
+    "With inflation, it would cost over $4."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "SO COSTCO GOT CREATIVE",
+   "cards": [
+    {
+     "emoji": "🏭",
+     "label": "ITS OWN HOT DOG FACTORIES"
+    },
+    {
+     "emoji": "🥤",
+     "label": "PEPSI INSTEAD OF COKE"
+    }
+   ],
+   "hi": [
+    "factories",
+    "pepsi"
+   ],
+   "lines": [
+    "So Costco got creative.",
+    "It built its own hot dog factories.",
+    "It even swapped Coke for Pepsi to save money."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🌭",
+   "stamp": "LITTLE OR NO PROFIT",
+   "pill": "THE REAL PRODUCT",
+   "card": "MEMBERSHIP",
+   "hi": [
+    "little",
+    "membership"
+   ],
+   "lines": [
+    "And it still makes little or no profit there.",
+    "Because the real product is the membership."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "84 MILLION",
+    "label": "PAYING MEMBERS"
+   },
+   "ring": {
+    "value": "92%",
+    "label": "RENEW EVERY YEAR",
+    "pct": 92.3
+   },
+   "hi": [
+    "84",
+    "92%"
+   ],
+   "lines": [
+    "Costco has 84 million paying members.",
+    "In the US and Canada, 92% renew every year."
+   ]
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "MEMBERSHIP FEES",
+    "value": "$5.9B",
+    "num": 5.907
+   },
+   "whole": {
+    "label": "TOTAL PROFIT",
+    "value": "$9.2B",
+    "num": 9.226
+   },
+   "verdict": "ALMOST TWO THIRDS",
+   "hi": [
+    "$5.9",
+    "$9.2",
+    "thirds"
+   ],
+   "lines": [
+    "Those fees brought in $5.9 billion last year.",
+    "Total profit? $9.2 billion.",
+    "That's almost two thirds."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🌭",
+   "card": "MEMBERSHIP",
+   "answer": "THE HOT DOG SELLS THE MEMBERSHIP",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "bait",
+    "membership"
+   ],
+   "lines": [
+    "So the hot dog isn't the business.",
+    "It's the bait that keeps you paying for the membership.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}
