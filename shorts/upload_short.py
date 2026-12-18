@@ -221,5 +221,21 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
     return 0
 
 
+def refill(record_dir: str) -> None:
+    """Unseen Ledger only: top up the script queue from SEC filings (ledger/refill.py). Never fails the upload."""
+    script = Path(record_dir) / "refill.py"
+    if not script.exists():
+        return
+    try:
+        subprocess.run([sys.executable, str(script)], timeout=25 * 60, check=False)
+    except Exception as e:                            # noqa: BLE001
+        print(f"refill skipped: {e}")
+
+
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:4]))
+    try:
+        rc = main(*sys.argv[1:4])
+    finally:
+        if len(sys.argv) > 3:
+            refill(sys.argv[3])
+    sys.exit(rc)

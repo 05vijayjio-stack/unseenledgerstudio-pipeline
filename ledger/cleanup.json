@@ -1,3 +1,8 @@
 {
- "rWThnaqpit0": {"why": "Duplicate of the Costco Short (kept: e-yJ8AT03os). Two queued runs each posted it on 2026-12-18 because the first run's record was never saved."}
+ "rWThnaqpit0": {
+  "why": "Duplicate of the Costco Short (kept: e-yJ8AT03os). Two queued runs each posted it on 2026-12-18 because the first run's record was never saved."
+ },
+ "0o7_2i2ClVc": {
+  "why": "Second duplicate of the Costco Short, posted by the Dec 18 5 AM ET run before the queue fix was merged (kept: e-yJ8AT03os)."
+ }
 }

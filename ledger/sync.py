@@ -36,7 +36,8 @@ def tokens(text: str) -> list[str]:
 
 def keys(text: str) -> list[str]:
     """What must be heard for this text: its numbers if it has any, else its content words."""
-    toks = tokens(text)
+    # "$20B" / "$412M" on screen is heard as "$20 billion": split a whole number from its unit letter
+    toks = tokens(re.sub(r"(?<![\d.])(\d+)([kmbt])\b", r"\1 \2", str(text).lower().replace(",", "")))
     nums = [t for t in toks if t.isdigit()]
     if nums:
         return nums
