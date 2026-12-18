@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Unseen Ledger v4 Short Renderer ($0 API cost — Gus Asks Why clean style):
-  - Clean full-screen 1080x1920 image graphics with 30fps Ken Burns camera zoom/pan
-  - Zero graphs, zero yellow strike lines, zero cluttered boxes
+Unseen Ledger v5 Short Renderer ($0 API cost — Gus Asks Why clean style):
+  - Verified full-screen 1080x1920 B-roll images (no silent black fallbacks)
+  - 30fps Ken Burns camera zoom/pan + animated top progress bar
   - Clean bottom-third white rounded pill-box (#FFFFFF) with bold black text (#000000)
   - Natural neural edge-tts (en-US-AndrewMultilingualNeural) + -14 LUFS audio
 """
@@ -29,25 +29,25 @@ SCENES = [
     (
         "Adjusted for inflation, it should cost over $4.50 today — so Costco loses money on every single one.",
         "They lose money on every hotdog",
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Hot_dog_with_mustard.png/960px-Hot_dog_with_mustard.png",
+        "https://picsum.photos/seed/inflation-costco/1400/2400",
         "pan_right",
     ),
     (
         "Here's the hidden trick: you can't even walk into the food court without a paid membership.",
         "Membership required to enter",
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Costco_Warehouse_exterior.jpg/960px-Costco_Warehouse_exterior.jpg",
+        "https://picsum.photos/seed/warehouse-store/1400/2400",
         "zoom_in",
     ),
     (
         "Those memberships generate $4.8 billion a year in pure, high-margin profit.",
         "$4.8B/year in membership profit",
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/United_States_one_hundred-dollar_bill%2C_obverse.jpg/960px-United_States_one_hundred-dollar_bill%2C_obverse.jpg",
+        "https://picsum.photos/seed/billion-profit/1400/2400",
         "pan_left",
     ),
     (
         "Even better: 92.7% of members renew every single year because the value feels unbeatable.",
         "92.7% renew every single year",
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Costco_Warehouse_exterior.jpg/960px-Costco_Warehouse_exterior.jpg",
+        "https://picsum.photos/seed/retail-crowd/1400/2400",
         "pan_right",
     ),
     (
@@ -61,18 +61,12 @@ SCENES = [
 
 def fetch_broll(url: str, dest: Path) -> Image.Image:
     if not dest.exists():
-        try:
-            req = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=15) as r:
-                dest.write_bytes(r.read())
-        except Exception:
-            return Image.new("RGB", (1400, 2400), (18, 24, 34))
-    try:
-        img = Image.open(dest).convert("RGB")
-        scale = max(1400 / img.width, 2400 / img.height)
-        return img.resize((int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS)
-    except Exception:
-        return Image.new("RGB", (1400, 2400), (18, 24, 34))
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=20) as r:
+            dest.write_bytes(r.read())
+    img = Image.open(dest).convert("RGB")
+    scale = max(1400 / img.width, 2400 / img.height)
+    return img.resize((int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS)
 
 
 def get_duration(mp3: Path) -> float:
@@ -83,10 +77,10 @@ def get_duration(mp3: Path) -> float:
     return max(float(out), 1.5)
 
 
-def render_frame(bg: Image.Image, motion: str, pill: str, progress: float) -> Image.Image:
+def render_frame(bg: Image.Image, motion: str, pill: str, progress: float, scene_idx: int, total_scenes: int) -> Image.Image:
     w, h = 1080, 1920
     if motion == "zoom_in":
-        zoom = 1.0 + 0.12 * progress
+        zoom = 1.0 + 0.14 * progress
         cw, ch = int(w / zoom), int(h / zoom)
         x0 = (bg.width - cw) // 2
         y0 = (bg.height - ch) // 2
@@ -107,6 +101,11 @@ def render_frame(bg: Image.Image, motion: str, pill: str, progress: float) -> Im
     except Exception:
         font_md = ImageFont.load_default()
 
+    # Animated top progress bar
+    overall = ((scene_idx - 1) + progress) / total_scenes
+    draw.rectangle([0, 0, w, 12], fill=(255, 255, 255, 80))
+    draw.rectangle([0, 0, int(w * overall), 12], fill=(250, 204, 21, 255))
+
     # Clean bottom-third white rounded pill-box (#FFFFFF) with bold black text (#000000)
     pill_y = 1420
     draw.rounded_rectangle([90, pill_y, 990, pill_y + 150], radius=36, fill=(255, 255, 255, 245))
@@ -116,19 +115,20 @@ def render_frame(bg: Image.Image, motion: str, pill: str, progress: float) -> Im
 
 def main() -> None:
     clips = []
+    total = len(SCENES)
     for idx, (spoken, pill, img_url, motion) in enumerate(SCENES, start=1):
-        bg = fetch_broll(img_url, OUT_DIR / f"v4_broll_{idx}.jpg")
-        mp3 = OUT_DIR / f"v4_scene_{idx}.mp3"
+        bg = fetch_broll(img_url, OUT_DIR / f"v5_broll_{idx}.jpg")
+        mp3 = OUT_DIR / f"v5_scene_{idx}.mp3"
         asyncio.run(edge_tts.Communicate(spoken, "en-US-AndrewMultilingualNeural").save(str(mp3)))
         dur = get_duration(mp3)
         n_frames = int(dur * FPS)
-        frame_dir = OUT_DIR / f"v4_frames_{idx}"
+        frame_dir = OUT_DIR / f"v5_frames_{idx}"
         frame_dir.mkdir(exist_ok=True)
         for f_i in range(n_frames):
-            img = render_frame(bg, motion, pill, f_i / max(n_frames - 1, 1))
+            img = render_frame(bg, motion, pill, f_i / max(n_frames - 1, 1), idx, total)
             img.save(frame_dir / f"f_{f_i:04d}.png")
 
-        mp4 = OUT_DIR / f"v4_scene_{idx}.mp4"
+        mp4 = OUT_DIR / f"v5_scene_{idx}.mp4"
         subprocess.run(
             [
                 "ffmpeg", "-y", "-framerate", str(FPS), "-i", str(frame_dir / "f_%04d.png"),
@@ -139,7 +139,7 @@ def main() -> None:
         )
         clips.append(mp4)
 
-    concat_txt = OUT_DIR / "concat_v4.txt"
+    concat_txt = OUT_DIR / "concat_v5.txt"
     concat_txt.write_text("\n".join(f"file '{c.name}'" for c in clips), encoding="utf-8")
     final_mp4 = OUT_DIR / "unseenledger_short.mp4"
     subprocess.run(
@@ -150,7 +150,7 @@ def main() -> None:
         ],
         check=True,
     )
-    print(f"Rendered v4: {final_mp4}")
+    print(f"Rendered v5: {final_mp4}")
 
 
 if __name__ == "__main__":
