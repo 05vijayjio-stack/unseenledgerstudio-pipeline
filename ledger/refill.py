@@ -31,6 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dupes  # noqa: E402  no duplicate topics (ledger/dupes.py)
+import rank  # noqa: E402  story types ranked by views x retention (ledger/rank.py)
 
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
@@ -537,8 +538,12 @@ def git(*a, check=False):
 
 
 def pending_count() -> int:
+    """Scripts waiting to post, not counting ones a losing story type has set aside (ledger/rank.py)."""
+    aside = rank.set_aside()
     n = 0
     for s in SCRIPTS.glob("*.json"):
+        if s.stem in aside:
+            continue
         if not (ROOT / "uploads" / f"{s.stem}.json").exists() and not (ROOT / "failed" / f"{s.stem}.json").exists():
             n += 1
     return n
@@ -576,7 +581,10 @@ def choose(f: dict, recent: list[str], counts: dict[str, int]) -> str | None:
             continue
         if name in recent:
             continue
-        score = wow - 0.4 * counts.get(name, 0)
+        w = rank.template_weight(name)          # winner 3, testing 1, loser 0 (never written)
+        if w <= 0:
+            continue
+        score = wow * w - 0.4 * counts.get(name, 0)
         if best is None or score > best[0]:
             best = (score, name)
     return best[1] if best else None
@@ -649,16 +657,33 @@ def commit(paths: list[Path], msg: str) -> None:
     log("push failed; the scripts will be written again next run")
 
 
+def refresh_ranking() -> list[Path]:
+    """Daily views + retention (ledger/stats.py), then the story-type ranking (ledger/rank.py). Free, no Claude.
+    Any problem is printed and the last ranking stays in use."""
+    try:
+        subprocess.run([sys.executable, str(ROOT / "stats.py")], cwd=ROOT.parent, timeout=5 * 60, check=False)
+    except Exception as e:                                   # noqa: BLE001
+        log("stats skipped:", e)
+    try:
+        rank.main()
+    except Exception as e:                                   # noqa: BLE001
+        log("ranking skipped:", e)
+    return [p for p in (rank.OUT, rank.STATS, ROOT / "uploads" / "_stats_daily.json") if p.exists()]
+
+
 def main() -> int:
     start = time.time()
     deadline = start + BUDGET_S
+    git("pull", "-q", "--rebase")
+    ranked = refresh_ranking()
     if not (secrets().get("GH_MODELS_TOKEN") or os.environ.get("GH_MODELS_TOKEN")):
         log("no GH_MODELS_TOKEN secret, so no new scripts are written")
+        commit(ranked, "Unseen Ledger: daily stats and story-type ranking [skip ci]")
         return 0
-    git("pull", "-q", "--rebase")
     waiting = pending_count()
     if waiting >= LOW:
         log(f"{waiting} scripts waiting, nothing to add")
+        commit(ranked, "Unseen Ledger: daily stats and story-type ranking [skip ci]")
         return 0
     bank = json.loads((ROOT / "refill_bank.json").read_text())
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
@@ -670,7 +695,7 @@ def main() -> int:
     except Exception as e:                                   # noqa: BLE001 - never fail the upload step
         log("SEC ticker list unavailable:", e)
         return 0
-    made, touched = [], [STATE]
+    made, touched = [], [STATE] + ranked
     want = min(PER_RUN, LOW - waiting)
     for entry in bank["companies"]:
         if len(made) >= want or time.time() > deadline:

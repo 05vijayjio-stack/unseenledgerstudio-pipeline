@@ -39,9 +39,35 @@ def repeats(s: Path) -> bool:
     return False
 
 
-for s in sorted((root / "scripts").glob("*.json")):
-    if want and s.stem != want:
-        continue
-    if want or (pending(s.stem) and not repeats(s)):
-        print(s.stem)
-        break
+def order(stems: list[str]) -> list[str]:
+    """Posting order (ledger/rank.py): a script the owner asked to replace first, then winning story types sooner,
+    losing ones last, no type twice in a row when another waits. Types set aside by the ranking wait while 10+
+    others are queued. Falls back to plain id order if the ranking can't be read."""
+    try:
+        sys.path.insert(0, str(root))
+        import rank
+        aside = rank.set_aside()
+        live = [s for s in stems if s not in aside] or stems
+        first = [s for s in live if s in repl]
+        rest = [s for s in live if s not in repl]
+        recent, out = rank.recent_types(), []
+        while rest:
+            nxt = rank.pick(rest, recent)
+            out.append(nxt)
+            rest.remove(nxt)
+            recent = (recent + [rank.type_of(nxt)])[-2:]
+        return first + out
+    except Exception as e:                               # noqa: BLE001 - never block the day's Short
+        print(f"ranking order skipped: {e}", file=sys.stderr)
+        return stems
+
+
+scripts = {s.stem: s for s in sorted((root / "scripts").glob("*.json"))}
+if want:
+    if want in scripts:
+        print(want)
+else:
+    for stem in order([st for st in scripts if pending(st)]):
+        if not repeats(scripts[stem]):
+            print(stem)
+            break
