@@ -59,14 +59,37 @@ SCENES = [
 ]
 
 
-def fetch_broll(url: str, dest: Path) -> Image.Image:
+def make_gradient_bg(seed: int) -> Image.Image:
+    palettes = [
+        ((15, 23, 42), (30, 64, 175)),
+        ((20, 30, 48), (16, 185, 129)),
+        ((30, 27, 75), (124, 58, 237)),
+        ((30, 41, 59), (234, 179, 8)),
+    ]
+    c1, c2 = palettes[seed % len(palettes)]
+    img = Image.new("RGB", (1400, 2400), c1)
+    draw = ImageDraw.Draw(img)
+    for r in range(900, 50, -25):
+        t = 1.0 - (r / 900.0)
+        col = tuple(int(c1[i] * (1 - t) + c2[i] * t) for i in range(3))
+        draw.ellipse([700 - r, 1100 - r, 700 + r, 1100 + r], fill=col)
+    return img
+
+
+def fetch_broll(url: str, dest: Path, seed: int = 0) -> Image.Image:
     if not dest.exists():
-        req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req, timeout=20) as r:
-            dest.write_bytes(r.read())
-    img = Image.open(dest).convert("RGB")
-    scale = max(1400 / img.width, 2400 / img.height)
-    return img.resize((int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS)
+        try:
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=20) as r:
+                dest.write_bytes(r.read())
+        except Exception:
+            return make_gradient_bg(seed)
+    try:
+        img = Image.open(dest).convert("RGB")
+        scale = max(1400 / img.width, 2400 / img.height)
+        return img.resize((int(img.width * scale), int(img.height * scale)), Image.Resampling.LANCZOS)
+    except Exception:
+        return make_gradient_bg(seed)
 
 
 def get_duration(mp3: Path) -> float:
@@ -117,7 +140,7 @@ def main() -> None:
     clips = []
     total = len(SCENES)
     for idx, (spoken, pill, img_url, motion) in enumerate(SCENES, start=1):
-        bg = fetch_broll(img_url, OUT_DIR / f"v5_broll_{idx}.jpg")
+        bg = fetch_broll(img_url, OUT_DIR / f"v5_broll_{idx}.jpg", seed=idx)
         mp3 = OUT_DIR / f"v5_scene_{idx}.mp3"
         asyncio.run(edge_tts.Communicate(spoken, "en-US-AndrewMultilingualNeural").save(str(mp3)))
         dur = get_duration(mp3)
