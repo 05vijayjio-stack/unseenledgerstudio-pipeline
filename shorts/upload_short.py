@@ -1,7 +1,8 @@
-"""Upload a rendered Short to a named channel, PRIVATE only.
+"""Upload a rendered Short to a named channel.
 
-Nothing here can make a video public; going public stays a separate,
-owner-approved step. Blobby World keeps the owner's rule (pipeline/upload_policy.py):
+Uploads are PRIVATE unless RECORD_DIR/channel.json says {"privacy": "public"}, which records the owner's
+standing choice for that channel (Unseen Ledger: owner said "Post public directly", 2026-12-18). The
+workflow only reaches this after every render check passed, so a failed check never uploads. Blobby World keeps the owner's rule (pipeline/upload_policy.py):
 private and made for kids. Other channels use the render's own made_for_kids flag.
 
 Usage: python shorts/upload_short.py REQUEST_JSON RENDER_DIR RECORD_DIR
@@ -52,13 +53,46 @@ def channel_creds(channel: str):
     return Credentials.from_authorized_user_info(json.loads(raw.lstrip("\ufeff")))
 
 
+def channel_privacy(record_dir: str, channel: str) -> str:
+    """'public' only when the channel's own policy file says so; Blobby World is always private."""
+    if BLOBBY in norm(channel):
+        return "private"
+    f = Path(record_dir) / "channel.json"
+    if f.exists():
+        pol = json.loads(f.read_text())
+        if norm(pol.get("channel", "")) == norm(channel) and pol.get("privacy") == "public":
+            return "public"
+    return "private"
+
+
+def youtube(channel: str):
+    creds = channel_creds(channel)
+    if not creds.valid:
+        creds.refresh(Request())
+    return build("youtube", "v3", credentials=creds, cache_discovery=False)
+
+
 def main(req_path: str, render_dir: str, record_dir: str) -> int:
     req = json.loads(Path(req_path).read_text())
     vid_id = req["id"]
     want_channel = req.get("channel", "Blobby World")
+    privacy = channel_privacy(record_dir, want_channel)
     record = Path(record_dir) / "uploads" / f"{Path(req_path).stem}.json"
     if record.exists():
-        print(f"{vid_id}: already uploaded ({json.loads(record.read_text()).get('video_id')}), skipping")
+        rec = json.loads(record.read_text())
+        if privacy == "public" and rec.get("privacy") != "public":
+            # uploaded before the owner chose public posting: publish it now
+            yt = youtube(want_channel)
+            item = yt.videos().list(part="status", id=rec["video_id"]).execute()["items"][0]
+            st = item["status"]
+            yt.videos().update(part="status", body={"id": rec["video_id"], "status": {
+                "privacyStatus": "public", "selfDeclaredMadeForKids": st.get("selfDeclaredMadeForKids", False),
+                "containsSyntheticMedia": True}}).execute()
+            rec["privacy"] = yt.videos().list(part="status", id=rec["video_id"]).execute()["items"][0]["status"]["privacyStatus"]
+            record.write_text(json.dumps(rec, indent=1))
+            print(json.dumps(rec, indent=1))
+            return 0 if rec["privacy"] == "public" else 3
+        print(f"{vid_id}: already uploaded ({rec.get('video_id')}), skipping")
         return 0
 
     video = Path(render_dir) / vid_id / f"{vid_id}.mp4"
@@ -67,10 +101,7 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
         print(f"missing render {video}")
         return 1
 
-    creds = channel_creds(want_channel)
-    if not creds.valid:
-        creds.refresh(Request())
-    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    yt = youtube(want_channel)
 
     me = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
     names = [c["snippet"]["title"] for c in me]
@@ -89,7 +120,7 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
                     "tags": meta.get("tags", []), "categoryId": "27"},
         "status": status_block(mfk),
     }
-    assert body["status"]["privacyStatus"] == "private"
+    body["status"]["privacyStatus"] = privacy
     media = MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     request = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     response = None
@@ -105,7 +136,11 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
     print(json.dumps(out, indent=1))
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(out, indent=1))
-    return 0 if out["privacy"] == "private" else 3
+    if out["privacy"] != privacy:
+        print(f"YouTube set this video to {out['privacy']}, not {privacy} "
+              "(an unverified Google API project keeps uploads private)")
+        return 3
+    return 0
 
 
 if __name__ == "__main__":
