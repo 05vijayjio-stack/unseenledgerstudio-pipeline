@@ -1,0 +1,147 @@
+{
+ "id": "ul022_marriott_asset_light",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Marriott Barely Owns Any Hotels #marriott #business",
+ "description": "Marriott has 9,805 properties but owns or leases just 51 of them. Owners build the hotels and take the risk, while Marriott collected $5.4 billion in fees last year for its brand and management.\n\nSources: Marriott fourth quarter and full year 2025 results (9,805 properties; owned/leased 51, managed 1,966, franchised 7,644; gross fee revenues $5,438M; franchise fees $3,325M; owned, leased and other revenue $1,679M).\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "marriott",
+  "hotels",
+  "business",
+  "franchise",
+  "asset light",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Marriott Q4 and full year 2025 results: properties worldwide 9,805; Owned/Leased 51; Managed 1,966; Franchised, Licensed and Other 7,644; Residences 144",
+  "Same release, FY2025: gross fee revenues $5,438M; franchise fees $3,325M; base management fees $1,322M; incentive management fees $791M; owned, leased, and other revenue $1,679M",
+  "Owned or leased share = 51 / 9,805 = 0.52% (under 1%)",
+  "Franchise share of fees = $3,325M / $5,438M = 61.1%"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🏨",
+   "tag": "51",
+   "stamp": "JUST 51",
+   "hi": [
+    "9,805",
+    "51"
+   ],
+   "lines": [
+    "Marriott has 9,805 properties.",
+    "It owns or leases just 51 of them."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "WHO OWNS THE REST",
+   "cards": [
+    {
+     "emoji": "🏷️",
+     "label": "7,644 FRANCHISED"
+    },
+    {
+     "emoji": "🤝",
+     "label": "1,966 MANAGED"
+    }
+   ],
+   "hi": [
+    "franchised",
+    "managed"
+   ],
+   "tail": 0.8,
+   "lines": [
+    "So who owns the rest?",
+    "7,644 are franchised: owners pay to use the brand.",
+    "1,966 are managed: Marriott runs them for a fee."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "REVENUE",
+   "left": {
+    "value": "$1.7B",
+    "label": "OWN HOTELS",
+    "num": 1.679,
+    "emoji": "🏨"
+   },
+   "right": {
+    "value": "$5.4B",
+    "label": "FEES",
+    "num": 5.438,
+    "emoji": "💳"
+   },
+   "hi": [
+    "$1.7",
+    "$5.4"
+   ],
+   "lines": [
+    "Revenue from hotels it owns or leases: $1.7 billion.",
+    "Revenue from fees: $5.4 billion."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "$3.3B",
+    "label": "FRANCHISE FEES"
+   },
+   "ring": {
+    "value": "61%",
+    "label": "OF ALL FEES",
+    "pct": 61.1
+   },
+   "hi": [
+    "$3.3",
+    "61%"
+   ],
+   "lines": [
+    "The biggest chunk: $3.3 billion in franchise fees.",
+    "That's 61% of all its fees."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🏗️",
+   "stamp": "OTHERS BUILD",
+   "pill": "MARRIOTT COLLECTS",
+   "card": "THE BRAND",
+   "hi": [
+    "build",
+    "collects"
+   ],
+   "lines": [
+    "Others build the hotels and take the risk.",
+    "Marriott collects for the brand."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🏨",
+   "card": "FEES",
+   "answer": "OWN THE BRAND, NOT THE BUILDING",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "brand",
+    "building"
+   ],
+   "lines": [
+    "Buildings need loans and repairs. Brands just need guests.",
+    "Marriott owns the brand, not the building, and keeps the fees.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "id": "ul008_chickfila_sundays",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Closed Sundays, Still Beats McDonald's? #chickfila #business",
+ "description": "Chick-fil-A has closed every Sunday since 1946, yet its average US restaurant sells far more than a McDonald's. Per day open, it is more than double.\n\nSources: QSR Magazine, 2026 (year-end 2025 US average sales per unit: Chick-fil-A $7,700K, a QSR estimate; McDonald's $4,088K); Fortune, Oct 2026 (Sunday closures since 1946; Andrew Cathy's comments); AJC, Apr 2026 (2025 US sales nearly $24B). Per-day math: 7,700K / 312 days vs 4,088K / 365 days.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "chick-fil-a",
+  "mcdonalds",
+  "fast food",
+  "business",
+  "sunday",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "QSR Magazine, 'These 20 fast food chains earn the most per restaurant' (year-end 2025 US stores): Chick-fil-A average sales per unit $7,700 thousand (estimate by QSR); McDonald's $4,088 thousand",
+  "Fortune, Oct 22 2026: Chick-fil-A closed on Sundays since 1946; Andrew Cathy: 'We're not trying to scrape out every penny that we possibly can'; on calculating lost Sunday sales: 'I never have because it's never something that we're entertaining'; staff value a guaranteed weekend day off",
+  "Fortune, Oct 22 2026: Cathy called it a luxury of family ownership as a private, family business",
+  "Fortune, Oct 22 2026: systemwide U.S. sales $23.9 billion in 2025; AJC, Apr 2026: 2025 US systemwide sales up 5.2% to nearly $24 billion; 3,287 US locations",
+  "Per day open: Chick-fil-A $7,700,000 / (52 weeks x 6 days = 312) = $24,679; McDonald's $4,088,000 / 365 = $11,200; ratio 2.2 (more than double)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🐔",
+   "tag": "1946",
+   "stamp": "NOT EVERY PENNY",
+   "hi": [
+    "1946",
+    "penny"
+   ],
+   "lines": [
+    "Since 1946, Chick-fil-A has shut every Sunday, yet outsells McDonald's per restaurant.",
+    "Its CEO says they're not trying to scrape out every penny."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "left": {
+    "value": "$4 M+",
+    "label": "McDONALD'S",
+    "num": 4.088,
+    "emoji": "🍟"
+   },
+   "right": {
+    "value": "$7.7M",
+    "label": "CHICK-FIL-A",
+    "num": 7.7,
+    "emoji": "🐔"
+   },
+   "hi": [
+    "$4",
+    "$7.7"
+   ],
+   "lines": [
+    "An average US McDonald's sells over $4 million a year.",
+    "Chick-fil-A? An estimated $7.7 million."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "$23.9B",
+    "label": "US SALES"
+   },
+   "ring": {
+    "value": "6 DAYS",
+    "label": "OPEN EACH WEEK",
+    "pct": 85.7
+   },
+   "hi": [
+    "$23.9",
+    "6 days"
+   ],
+   "lines": [
+    "Last year, its US sales hit $23.9 billion.",
+    "While open just 6 days each week."
+   ]
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "McDONALD'S",
+    "value": "$11,000",
+    "num": 11.2
+   },
+   "whole": {
+    "label": "CHICK-FIL-A",
+    "value": "$24,000",
+    "num": 24.7
+   },
+   "verdict": "MORE THAN DOUBLE",
+   "hi": [
+    "$11,000",
+    "double"
+   ],
+   "lines": [
+    "Per day open, a McDonald's sells over $11,000.",
+    "Chick-fil-A sells over $24,000.",
+    "That's more than double."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "WHAT SUNDAY BUYS",
+   "cards": [
+    {
+     "emoji": "🧑‍🍳",
+     "label": "STAFF DAY OFF"
+    },
+    {
+     "emoji": "🏡",
+     "label": "FAMILY-OWNED"
+    }
+   ],
+   "hi": [
+    "day off",
+    "family"
+   ],
+   "lines": [
+    "So what does closing Sunday buy?",
+    "Staff get a guaranteed weekend day off.",
+    "And family-owned, it never even calculated the lost sales."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🐔",
+   "card": "SIX DAYS",
+   "answer": "SIX BUSY DAYS BEAT SEVEN",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "six",
+    "seven"
+   ],
+   "lines": [
+    "Hours open aren't the business.",
+    "Six busy days can beat seven ordinary ones.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

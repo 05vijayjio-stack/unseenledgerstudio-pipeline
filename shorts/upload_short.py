@@ -14,12 +14,15 @@ holding YT_TOKEN_<CHANNEL> for every other channel, set by shorts/connect_channe
 """
 import json
 import os
+import subprocess
 import sys
+import time
 from pathlib import Path
 
 from google.oauth2.credentials import Credentials
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
+from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
 
 PRIVACY = "private"
@@ -72,6 +75,60 @@ def youtube(channel: str):
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
+def persist(path: Path, msg: str) -> None:
+    """Commit and push a record the moment it exists (on GitHub). The workflow's own record step only runs when
+    every step succeeds; on Dec 18 a run posted the Short, then failed a later check, never saved the record, and
+    the next queued run posted the same Short again."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    run = lambda *a: subprocess.run(["git", *a], cwd=path.parent, check=False)
+    run("config", "user.name", "unseenledger-pipeline")
+    run("config", "user.email", "actions@github.com")
+    run("add", str(path.resolve()))
+    run("commit", "-q", "-m", f"{msg} [skip ci]")
+    for _ in range(3):
+        if run("push", "-q").returncode == 0:
+            return
+        run("pull", "-q", "--rebase")
+
+
+def delete_video(yt, video_id: str) -> bool:
+    """Delete a video; True when it is gone. 'Not found' means it is already gone. A successful delete can still
+    show in a list call for a while, so a clean delete call counts as gone."""
+    try:
+        yt.videos().delete(id=video_id).execute()
+    except HttpError as e:
+        if getattr(e, "resp", None) is not None and e.resp.status == 404:
+            return True
+        raise
+    return True
+
+
+def cleanup(yt, record_dir: str) -> None:
+    """One-time removals listed in RECORD_DIR/cleanup.json (e.g. a duplicate post). Never removes a video that an
+    upload record keeps. Done ids go in uploads/_cleanup_done.json."""
+    f = Path(record_dir) / "cleanup.json"
+    if not f.exists():
+        return
+    done_f = Path(record_dir) / "uploads" / "_cleanup_done.json"
+    done = json.loads(done_f.read_text()) if done_f.exists() else {}
+    kept = {json.loads(r.read_text()).get("video_id") for r in (Path(record_dir) / "uploads").glob("*.json")
+            if not r.name.startswith("_")}
+    changed = False
+    for vid, why in json.loads(f.read_text()).items():
+        if vid in done or vid in kept:
+            continue
+        gone = delete_video(yt, vid)
+        print(f"cleanup: removed {vid} ({why.get('why', '') if isinstance(why, dict) else why}): {gone}")
+        if gone:
+            done[vid] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            changed = True
+    if changed:
+        done_f.parent.mkdir(parents=True, exist_ok=True)
+        done_f.write_text(json.dumps(done, indent=1))
+        persist(done_f, "Unseen Ledger: record cleanup")
+
+
 def main(req_path: str, render_dir: str, record_dir: str) -> int:
     req = json.loads(Path(req_path).read_text())
     vid_id = req["id"]
@@ -116,6 +173,7 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
     if not any(norm(want_channel) in norm(n) for n in names):
         print(f"refusing: token is not for {want_channel}")
         return 2
+    cleanup(yt, record_dir)
 
     blobby = BLOBBY in norm(want_channel)
     mfk = True if blobby else bool(meta.get("made_for_kids", False))
@@ -145,6 +203,7 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
         out["replaced"] = old_id
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(out, indent=1))
+    persist(record, f"Unseen Ledger: record upload {vid_id}")
     if out["privacy"] != privacy:
         print(f"YouTube set this video to {out['privacy']}, not {privacy} "
               "(an unverified Google API project keeps uploads private)")
@@ -152,10 +211,10 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
             print(f"kept the old video {old_id} because the new one is not {privacy}")
         return 3
     if old_id:                                       # only once the new one is up and public
-        yt.videos().delete(id=old_id).execute()
-        gone = not yt.videos().list(part="id", id=old_id).execute().get("items")
+        gone = delete_video(yt, old_id)
         out["old_deleted"] = gone
         record.write_text(json.dumps(out, indent=1))
+        persist(record, f"Unseen Ledger: record replacement {vid_id}")
         print(f"old video {old_id} deleted: {gone}")
         if not gone:
             return 3

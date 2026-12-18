@@ -1,11 +1,14 @@
 {
  "id": "ul001_costco_hot_dog",
- "video_id": "_Hq4VKnKLgs",
+ "video_id": "e-yJ8AT03os",
  "channel": [
   "Unseen Ledger"
  ],
  "title": "Why Costco's $1.50 Hot Dog Never Goes Up #costco #business",
  "privacy": "public",
  "made_for_kids": null,
- "upload_status": "uploaded"
+ "upload_status": "uploaded",
+ "replaced": "_Hq4VKnKLgs",
+ "old_deleted": true,
+ "note": "Recorded by hand from runs 50238232753 (posted e-yJ8AT03os, deleted _Hq4VKnKLgs) and 50238233750 (posted duplicate rWThnaqpit0; its delete of _Hq4VKnKLgs said not found). Duplicate removed via ledger/cleanup.json."
 }

@@ -1,0 +1,148 @@
+{
+ "id": "ul009_visa_network",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Visa Never Lends You a Cent. So Why 51% Profit? #visa #business",
+ "description": "Visa doesn't issue your card or lend you money, yet it keeps about 51 cents of profit from every dollar of revenue. Here's the toll-road machine behind every swipe.\n\nSources: Visa fiscal 2026 results (Oct 2026: net revenue $45.9B, GAAP net income $23.5B, 281.3B processed transactions, up 9%); Visa fiscal 2025 Form 10-K ('We do not issue cards, extend credit or set rates and fees'). Margin and per-transaction figures are derived.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "visa",
+  "payments",
+  "credit cards",
+  "network effects",
+  "fintech",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Visa fiscal Q4 and full-year 2026 results, 8-K (Oct 2026), twelve months to Sept 30 2026: net revenue $45,903M; GAAP net income $23,504M; processed transactions 281.3 billion, 'a 9% increase over the prior year'",
+  "Visa fiscal 2025 Form 10-K, Item 1: 'Visa is not a financial institution.' 'We do not issue cards, extend credit or set rates and fees for account holders of Visa products'",
+  "Net margin = $23,504M / $45,903M = 51.2% (51 cents of every revenue dollar; 'over half')",
+  "Average per processed transaction: revenue $45,903M / 281.3B = 16.3 cents (over 16 cents); net income $23,504M / 281.3B = 8.36 cents (over 8 cents). Rough average: revenue also comes from non-processed volume"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "💳",
+   "tag": "51%",
+   "pill": "NO LOANS, NO CARDS",
+   "stamp": "51¢ PROFIT",
+   "hi": [
+    "lend",
+    "51 cents"
+   ],
+   "lines": [
+    "Visa doesn't lend you a cent, or even issue your card.",
+    "Yet it keeps 51 cents of profit from every dollar it earns."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "NET INCOME",
+    "value": "$23.5B",
+    "num": 23.504
+   },
+   "whole": {
+    "label": "NET REVENUE",
+    "value": "$45.9B",
+    "num": 45.903
+   },
+   "verdict": "OVER HALF IS PROFIT",
+   "hi": [
+    "$23.5",
+    "half"
+   ],
+   "lines": [
+    "In fiscal 2026, Visa made $23.5 billion of net income.",
+    "On $45.9 billion of net revenue.",
+    "Over half of everything it takes in is profit."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🏦",
+   "stamp": "BANKS TAKE THE RISK",
+   "pill": "VISA TAKES A TOLL",
+   "card": "THE NETWORK",
+   "hi": [
+    "risk",
+    "toll"
+   ],
+   "lines": [
+    "Your bank takes the risk: it lends, and it eats the losses.",
+    "Visa just runs the network and takes a toll on each swipe."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "281 BILLION",
+    "label": "SWIPES PROCESSED"
+   },
+   "ring": {
+    "value": "9%",
+    "label": "UP FROM LAST YEAR",
+    "pct": 9
+   },
+   "hi": [
+    "281 billion",
+    "9%"
+   ],
+   "lines": [
+    "Last year it processed 281 billion transactions.",
+    "That's up 9% from last year."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "PER SWIPE, ON AVERAGE",
+   "cards": [
+    {
+     "emoji": "🪙",
+     "label": "16 CENTS IN"
+    },
+    {
+     "emoji": "💰",
+     "label": "8 CENTS PROFIT"
+    }
+   ],
+   "hi": [
+    "16 cents",
+    "8 cents"
+   ],
+   "lines": [
+    "Divide it out, per swipe on average.",
+    "Visa takes in over 16 cents.",
+    "And keeps over 8 cents as profit."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "💳",
+   "card": "TOLL ROAD",
+   "answer": "VISA OWNS THE TOLL ROAD",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "loans",
+    "toll road"
+   ],
+   "lines": [
+    "Banks carry the loans and the losses.",
+    "Visa owns the toll road every swipe drives on.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

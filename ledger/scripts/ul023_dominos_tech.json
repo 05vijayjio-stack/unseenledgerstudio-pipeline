@@ -1,0 +1,143 @@
+{
+ "id": "ul023_dominos_tech",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Domino's Is a Tech Company That Sells Pizza #dominos #business",
+ "description": "Domino's former CEO once put it among the top e-commerce companies in the world by transactions. In 2025, more than 85% of its US retail sales came through digital channels, over $8.4 billion.\n\nSources: Domino's fourth quarter and fiscal 2025 results (US retail sales $9,952.9M; more than 85% via digital channels); Marketplace, Sep 2015, interview with CEO Patrick Doyle (top five e-commerce by transactions; about 300 of 700 Ann Arbor staff in technology; half of sales digital). Digital sales = 85% x 9,952.9.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "dominos",
+  "pizza",
+  "tech",
+  "e-commerce",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Marketplace, Sep 24 2015, Patrick Doyle: 'We believe by transaction counts we're in the top five of e-commerce companies in the world.' / 'We know we're behind Apple and Amazon, but we may be as high as third.'",
+  "Marketplace, Sep 24 2015, Doyle: 'We employ about 700 people here in Ann Arbor, and about 300 of them are in technology.'; narration: half of Domino's sales are digital",
+  "Domino's Q4 and fiscal 2025 results (Feb 2026): 'In the U.S., Domino's generated more than 85% of U.S. retail sales in 2025 via digital channels'; U.S. retail sales $9,952.9M; global retail sales over $20.1B; 22,142 stores",
+  "Digital US sales = more than 0.85 x $9,952.9M = more than $8,460M (over $8.4 billion)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🍕",
+   "tag": "TOP 5",
+   "stamp": "THIRD?",
+   "hi": [
+    "top 5",
+    "Amazon"
+   ],
+   "lines": [
+    "Domino's CEO once called it a top 5 e-commerce company in the world.",
+    "Behind only Apple and Amazon, maybe third."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "left": {
+    "value": "50%",
+    "label": "DIGITAL IN 2015",
+    "num": 50,
+    "emoji": "💻"
+   },
+   "right": {
+    "value": "85%+",
+    "label": "DIGITAL IN 2025",
+    "num": 85,
+    "emoji": "📱"
+   },
+   "hi": [
+    "50%",
+    "85%"
+   ],
+   "lines": [
+    "In 2015, about 50% of its sales were digital.",
+    "In 2025, over 85% of US sales came in digitally."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "$8.4B+",
+    "label": "DIGITAL SALES"
+   },
+   "ring": {
+    "value": "$9.95B",
+    "label": "ALL US SALES",
+    "pct": 85
+   },
+   "hi": [
+    "$8.4",
+    "$9.95"
+   ],
+   "lines": [
+    "That's over $8.4 billion of digital sales.",
+    "Out of $9.95 billion in all US sales."
+   ]
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "IN TECHNOLOGY",
+    "value": "300",
+    "num": 300
+   },
+   "whole": {
+    "label": "AT HEADQUARTERS",
+    "value": "700",
+    "num": 700
+   },
+   "hi": [
+    "300",
+    "700"
+   ],
+   "lines": [
+    "Back in 2015, about 300 staff worked in technology.",
+    "Out of about 700 at headquarters."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "📱",
+   "stamp": "TECH COMPANY?",
+   "pill": "SELLS PIZZA",
+   "card": "ONLINE STORE",
+   "hi": [
+    "online store",
+    "pizza"
+   ],
+   "lines": [
+    "So is Domino's really a tech company?",
+    "It's an online store that happens to sell pizza."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🍕",
+   "card": "THE APP",
+   "answer": "OWN THE ORDER",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "order",
+    "app"
+   ],
+   "lines": [
+    "Any shop can make a pizza.",
+    "Domino's owns the order, and the app is where it lives.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "ul029_in_n_out",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Why In-N-Out Will Never Franchise #innout #business",
+ "description": "In-N-Out's owner says she will never franchise or go public, because the only reason would be money. The family-owned chain grows slowly, keeps stores within 600 miles of its distribution centers, and still outsells a McDonald's per restaurant.\n\nSources: CBS News, Sep 2015, interview with Lynsi Snyder (never franchise or go public; all locations family-owned; 600-mile rule); Fortune, Nov 2026 (founded 1948); QSR Magazine, 2026 (year-end 2025 US average sales per unit: In-N-Out $6,032K, a QSR estimate; McDonald's $4,088K).\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "in-n-out",
+  "burgers",
+  "franchise",
+  "family business",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "CBS News, Sep 18 2015, Lynsi Snyder: she could 'never' see In-N-Out franchise or go public; 'The only reason you would do that is for the money and I, I wouldn't do it.'; all locations remain family-owned; each store must be within 600 miles of a distribution center",
+  "Fortune, Nov 7 2026: Snyder's grandparents opened the first In-N-Out in 1948; Snyder is president and owner",
+  "QSR Magazine, 'These 20 fast food chains earn the most per restaurant' (year-end 2025 US stores): In-N-Out average sales per unit $6,032 thousand (estimate by QSR); McDonald's $4,088 thousand"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🍔",
+   "tag": "1948",
+   "stamp": "THE MONEY",
+   "hi": [
+    "1948",
+    "money"
+   ],
+   "lines": [
+    "In-N-Out has been family-run since 1948, and its owner says it will never franchise.",
+    "The only reason you would do that is for the money."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "left": {
+    "value": "$4 M+",
+    "label": "McDONALD'S",
+    "num": 4.088,
+    "emoji": "🍟"
+   },
+   "right": {
+    "value": "$6 M+",
+    "label": "IN-N-OUT",
+    "num": 6.032,
+    "emoji": "🍔"
+   },
+   "hi": [
+    "$4",
+    "$6"
+   ],
+   "lines": [
+    "An average US McDonald's sells just over $4 million a year.",
+    "In-N-Out? An estimated $6 million plus."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "0",
+    "label": "FRANCHISES"
+   },
+   "ring": {
+    "value": "100%",
+    "label": "OWNED BY FAMILY",
+    "pct": 100
+   },
+   "hi": [
+    "0",
+    "100%"
+   ],
+   "lines": [
+    "Its number of franchises? 0.",
+    "The family owns 100% of its stores, and won't go public."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🚚",
+   "stamp": "THE 600-MILE RULE",
+   "pill": "WITHIN 600 MILES",
+   "card": "DISTRIBUTION",
+   "hi": [
+    "600",
+    "distribution"
+   ],
+   "lines": [
+    "Then there's the 600-mile rule.",
+    "Every store must be within 600 miles of a distribution center."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "SAYING NO BUYS",
+   "cards": [
+    {
+     "emoji": "🔒",
+     "label": "NO FRANCHISEES"
+    },
+    {
+     "emoji": "📉",
+     "label": "NO SHAREHOLDERS"
+    }
+   ],
+   "hi": [
+    "franchisees",
+    "shareholders"
+   ],
+   "lines": [
+    "Saying no buys two things.",
+    "No franchisees cutting corners.",
+    "No shareholders pushing for faster growth."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🍔",
+   "card": "CONTROL",
+   "answer": "SLOW GROWTH, FULL CONTROL",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "slow",
+    "control"
+   ],
+   "lines": [
+    "In-N-Out grows slowly on purpose.",
+    "Slow growth buys full control, and more sales per store.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

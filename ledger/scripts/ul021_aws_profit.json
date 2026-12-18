@@ -1,0 +1,149 @@
+{
+ "id": "ul021_aws_profit",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Amazon's Store Isn't the Money Maker. AWS Is. #amazon #business",
+ "description": "AWS brought in just under 18% of Amazon's 2025 sales but 57% of its operating profit. Here's why the Amazon you never see pays the bills.\n\nSources: Amazon Q4 and full-year 2025 results (Feb 2026: net sales $716.9B; AWS sales $128.7B, up 20%; AWS operating income $45.6B; North America $29.6B; International $4.7B; total operating income $80.0B). Shares and per-dollar figures are derived.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "amazon",
+  "aws",
+  "cloud computing",
+  "ecommerce",
+  "profit",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Amazon.com Q4 2025 results (Feb 2026), full year 2025: net sales $716,924M; AWS segment sales $128,725M, 'increased 20%'; AWS operating income $45,606M; North America operating income $29,619M; International operating income $4,750M; total operating income $79,975M ('$80.0 billion')",
+  "AWS share of sales = $128,725M / $716,924M = 17.96% (just under 18%)",
+  "AWS share of operating income = $45,606M / $79,975M = 57.0%",
+  "Store (North America + International) = $716,924M - $128,725M = $588,199M sales; $29,619M + $4,750M = $34,369M operating income; $34,369M / $588,199M = 5.84 cents per dollar (about 5.8)",
+  "AWS: $45,606M / $128,725M = 35.4 cents per dollar (about 35); 35.4 / 5.84 = 6.1 (six times)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "☁️",
+   "tag": "57%",
+   "pill": "UNDER 18% OF SALES",
+   "stamp": "57% PROFIT",
+   "hi": [
+    "18%",
+    "57%"
+   ],
+   "lines": [
+    "Amazon's cloud brings in just under 18% of its sales.",
+    "But 57% of its operating profit."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "AWS PROFIT",
+    "value": "$45.6B",
+    "num": 45.606
+   },
+   "whole": {
+    "label": "ALL OF AMAZON",
+    "value": "$80.0B",
+    "num": 79.975
+   },
+   "verdict": "OVER HALF",
+   "hi": [
+    "$45.6",
+    "half"
+   ],
+   "lines": [
+    "In 2025, AWS made $45.6 billion of operating profit.",
+    "All of Amazon made $80 billion.",
+    "The cloud alone is over half."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "PROFIT PER DOLLAR",
+   "left": {
+    "value": "5.8¢",
+    "label": "THE STORE",
+    "num": 5.84,
+    "emoji": "🛒"
+   },
+   "right": {
+    "value": "35¢",
+    "label": "AWS",
+    "num": 35.4,
+    "emoji": "☁️"
+   },
+   "hi": [
+    "5.8 cents",
+    "35 cents"
+   ],
+   "lines": [
+    "Profit per dollar of sales: the store keeps about 5.8 cents.",
+    "AWS keeps about 35 cents. Six times more."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "$128.7 BILLION",
+    "label": "AWS SALES"
+   },
+   "ring": {
+    "value": "20%",
+    "label": "GROWTH IN 2025",
+    "pct": 20
+   },
+   "hi": [
+    "$128.7 billion",
+    "20%"
+   ],
+   "lines": [
+    "AWS sales hit $128.7 billion last year.",
+    "That's 20% growth in 2025 alone."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "📦",
+   "stamp": "SAME COMPANY",
+   "pill": "TWO BUSINESSES",
+   "card": "AWS",
+   "hi": [
+    "two",
+    "AWS"
+   ],
+   "lines": [
+    "Same company, two very different businesses.",
+    "AWS rents computing power to other companies."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "☁️",
+   "card": "AWS",
+   "answer": "THE CLOUD PAYS THE BILLS",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "see",
+    "bills"
+   ],
+   "lines": [
+    "The store you see wins Amazon customers and scale.",
+    "The cloud you never see, AWS, pays the bills.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

@@ -41,8 +41,14 @@ else:
     for line in json.loads(spoken_file.read_text()):
         if "$" in line or re.search(r"\d\.\d", line):
             problems.append(f"amount not spoken as words: {line!r}")
+sync_file = d / "sync.json"
+if not sync_file.exists() or not json.loads(sync_file.read_text()).get("passed"):
+    problems.append("rule 23 sync failed: a visual shows before (or without) its words")
 print(json.dumps(q, indent=1))
 if problems:
     print("QUALITY GATE FAILED:", "; ".join(problems))
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import skip                                      # set it aside so tomorrow's run moves on (ledger/skip.py)
+    skip.mark(vid.stem, "quality gate: " + "; ".join(problems))
     sys.exit(1)
 print("quality gate passed")

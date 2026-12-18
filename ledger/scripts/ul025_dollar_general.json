@@ -1,0 +1,174 @@
+{
+ "id": "ul025_dollar_general",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "How Dollar General Beats Walmart in Tiny Towns #dollargeneral #business",
+ "description": "Dollar General has over 4 times as many US stores as Walmart, and about 75% of Americans live within five miles of one. Its trick: small, cheap boxes in towns too small for a supercenter.\n\nSources: Dollar General fiscal 2025 results (20,893 US stores, $42.7B net sales, 581 new US stores); Dollar General (Jan 2026) on 75% within five miles; The Shelby Report (Nov 2026) on 80% of stores in communities of 20,000 or fewer; Walmart unit counts (Oct 31, 2025: 4,606 Walmart U.S. units, supercenter square footage); CoStar (Dec 2024) on the 7,300 square foot store.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "dollar general",
+  "walmart",
+  "business",
+  "retail",
+  "rural",
+  "strategy",
+  "shorts"
+ ],
+ "sources": [
+  "Dollar General FY2025 results (fiscal year ended Jan 30 2026): '20,893 Dollar General, DG Market, DGX and pOpshelf stores across the United States'; 'Fiscal Year Net Sales Increased 5.2% to $42.7 Billion'; 'opened 581 new stores in the United States'",
+  "Walmart unit counts and square footage, as of Oct 31 2025: Walmart U.S. 4,606 units; 3,562 supercenters totaling 633,062,563 sq ft",
+  "Stores ratio = 20,893 / 4,606 = 4.54 (over 4 times)",
+  "Average supercenter = 633,062,563 / 3,562 = 177,727 sq ft (over 170,000)",
+  "CoStar, 5 Dec 2024: CEO Todd Vasos on 'our traditional 7,300-square-foot box'",
+  "Dollar General two-pager, Jan 2026: 'approximately 75 percent of the U.S. population living within five miles of a DG store'",
+  "Dollar General two-pager, Jan 2026: fresh fruits and vegetables in 'greater than 7,000 locations' (as of Q3 2025)",
+  "The Shelby Report, 25 Nov 2026: 'about 80 percent of its stores serve communities of 20,000 or fewer residents'"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🏪",
+   "tag": "×4",
+   "stamp": "5 MILES",
+   "hi": [
+    "4 times",
+    "75%"
+   ],
+   "lines": [
+    "Dollar General has over 4 times as many US stores as Walmart.",
+    "And 75% of Americans live within 5 miles of one."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "US STORES",
+   "left": {
+    "value": "4,606",
+    "label": "WALMART",
+    "num": 4606,
+    "emoji": "🏬"
+   },
+   "right": {
+    "value": "20,893",
+    "label": "DG",
+    "num": 20893,
+    "emoji": "🏪"
+   },
+   "hi": [
+    "4,606",
+    "20,893"
+   ],
+   "lines": [
+    "Walmart US stores: 4,606.",
+    "DG, Dollar General: 20,893."
+   ]
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "DG STORE",
+    "value": "7,300",
+    "num": 7300
+   },
+   "whole": {
+    "label": "SUPERCENTER",
+    "value": "170,000",
+    "num": 177727
+   },
+   "verdict": "SMALL ON PURPOSE",
+   "hi": [
+    "7,300",
+    "170,000"
+   ],
+   "lines": [
+    "A classic Dollar General store: about 7,300 square feet.",
+    "A Walmart supercenter: over 170,000.",
+    "Small on purpose."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "20,000",
+    "label": "PEOPLE OR FEWER"
+   },
+   "ring": {
+    "value": "80%",
+    "label": "OF ITS STORES",
+    "pct": 80
+   },
+   "hi": [
+    "20,000",
+    "80%"
+   ],
+   "lines": [
+    "Towns of 20,000 people or fewer",
+    "get about 80% of its stores."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🏘️",
+   "stamp": "TOO SMALL",
+   "pill": "BIG ENOUGH",
+   "card": "DOLLAR GENERAL",
+   "hi": [
+    "too small",
+    "big enough"
+   ],
+   "lines": [
+    "Those towns are too small for a supercenter.",
+    "But big enough for a small Dollar General."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "STILL GROWING",
+   "cards": [
+    {
+     "emoji": "🏗️",
+     "label": "581 NEW STORES"
+    },
+    {
+     "emoji": "🥬",
+     "label": "PRODUCE: 7,000+"
+    }
+   ],
+   "hi": [
+    "581",
+    "7,000"
+   ],
+   "tail": 1.6,
+   "lines": [
+    "And it's still growing.",
+    "581 new US stores last year.",
+    "Fresh produce in over 7,000 of them."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🏪",
+   "card": "CLOSEST STORE",
+   "answer": "CLOSE BEATS BIG",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "closest",
+    "close beats big"
+   ],
+   "lines": [
+    "Last year that meant $42.7 billion in sales.",
+    "When you're the closest store, close beats big.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

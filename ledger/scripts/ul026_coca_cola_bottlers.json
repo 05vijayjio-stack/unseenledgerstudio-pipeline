@@ -1,0 +1,150 @@
+{
+ "id": "ul026_coca_cola_bottlers",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Coca-Cola Barely Bottles Its Own Coke #cocacola #business",
+ "description": "Most Coca-Cola drinks are prepared, packaged and sold by independent bottling partners, not by Coca-Cola itself. In 2025 its own bottling arm kept just over 7 cents of operating profit per dollar, while the whole company kept 28.7%.\n\nSources: Coca-Cola 2025 Form 10-K (2.2 billion servings a day; most products prepared, packaged, distributed and sold by independent bottling partners; finished product operations have higher revenues but lower gross margins than concentrate); Coca-Cola full year 2025 results (net revenues $47.9B, operating margin 28.7%; Bottling Investments net revenues $5,735M, operating income $426M). Bottling margin = 426 / 5,735.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "coca cola",
+  "coke",
+  "bottlers",
+  "business model",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Coca-Cola Form 10-K for 2025: Company-trademark beverages consumed 'at a rate of 2.2 billion servings each day'",
+  "Coca-Cola Form 10-K for 2025: 'Most of our branded beverage products are prepared, packaged, distributed and sold by independent bottling partners.'",
+  "Coca-Cola Form 10-K for 2025: finished product operations generally generate higher net operating revenues but lower gross profit margins than concentrate operations",
+  "Coca-Cola full year 2025 results (Feb 2026): net revenues $47.9 billion; 'For the full year, operating margin was 28.7%'; Bottling Investments net revenues $5,735M and operating income $426M",
+  "Bottling Investments margin = $426M / $5,735M = 7.4% (just over 7 cents per dollar)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🥤",
+   "tag": "2.2B",
+   "stamp": "THE MIX",
+   "hi": [
+    "2.2 billion",
+    "concentrate"
+   ],
+   "lines": [
+    "People drink 2.2 billion Coca-Cola servings a day, and Coke mostly doesn't bottle them.",
+    "It mainly sells the mix: concentrate."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "WHO DOES THE WORK",
+   "cards": [
+    {
+     "emoji": "🏭",
+     "label": "BOTTLING PARTNERS"
+    },
+    {
+     "emoji": "🚚",
+     "label": "DISTRIBUTION"
+    }
+   ],
+   "hi": [
+    "partners",
+    "distribute"
+   ],
+   "lines": [
+    "So who does the heavy work?",
+    "Independent bottling partners prepare and package it.",
+    "Then they distribute it and sell it to stores."
+   ],
+   "tail": 1.2
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "BOTTLING ARM",
+    "value": "$5.7B",
+    "num": 5.735
+   },
+   "whole": {
+    "label": "TOTAL REVENUE",
+    "value": "$47.9B",
+    "num": 47.9
+   },
+   "verdict": "ONLY A SLICE",
+   "hi": [
+    "$5.7",
+    "$47.9"
+   ],
+   "lines": [
+    "Coke's own bottling arm brought in $5.7 billion.",
+    "Out of $47.9 billion in total revenue.",
+    "Only a slice."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "left": {
+    "value": "7%+",
+    "label": "BOTTLING ARM",
+    "num": 7.43,
+    "emoji": "🏭"
+   },
+   "right": {
+    "value": "28.7%",
+    "label": "ALL OF COKE",
+    "num": 28.7,
+    "emoji": "🥤"
+   },
+   "hi": [
+    "7%",
+    "28.7%"
+   ],
+   "lines": [
+    "That bottling arm kept just over 7% as operating profit.",
+    "All of Coke? 28.7%."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🧪",
+   "stamp": "WHY NOT BOTTLE?",
+   "pill": "HIGHER MARGINS",
+   "card": "CONCENTRATE",
+   "hi": [
+    "margins",
+    "concentrate"
+   ],
+   "lines": [
+    "So why not bottle it all?",
+    "Bottling adds revenue, but concentrate earns higher margins."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🥤",
+   "card": "THE BRAND",
+   "answer": "KEEP THE FORMULA",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "formula",
+    "brand"
+   ],
+   "lines": [
+    "Bottling means plants, trucks and thin margins.",
+    "So Coke keeps the formula and the brand, and partners bottle it.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

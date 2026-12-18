@@ -1,0 +1,149 @@
+{
+ "id": "ul012_berkshire_float",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Berkshire Gets Paid to Hold $176 Billion #berkshirehathaway #business",
+ "description": "Berkshire Hathaway holds $176 billion of insurance float, money customers paid that isn't due back yet, and it earned $9.5 billion just from insuring in 2025. Here's the machine Buffett built his empire on.\n\nSources: Berkshire Hathaway 2025 shareholder letter (float $176B, up from $171B; 87.1% property and casualty combined ratio); Reinsurance News on 2025 results (pre-tax underwriting earnings $9.5B, insurance investment income $15.3B); Buffett's 2022 letter on float being cost-free over time.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "berkshire hathaway",
+  "warren buffett",
+  "insurance float",
+  "investing",
+  "insurance",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Berkshire Hathaway 2025 shareholder letter (Feb 2026): float 'stood at $176 billion', 'increased from $171 billion at the end of 2024'; float is 'the capital we hold to pay future losses and, in the meantime, invest for Berkshire's benefit'",
+  "Same letter: 'combined ratio of 87.1% across our property and casualty businesses in 2025' (excludes retroactive reinsurance): just over 87 cents of claims and costs per premium dollar",
+  "Reinsurance News on Berkshire 2025 results: 'pre-tax underwriting earnings of $9.5 billion'; insurance 'pre-tax investment income declined by 8.9% in 2025 to $15.3 billion'",
+  "Buffett, 2022 shareholder letter (via Motley Fool, Mar 2023): float funds 'have a decent chance of being cost-free over time'"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🏛️",
+   "tag": "$9.5B",
+   "pill": "OTHER PEOPLE'S MONEY",
+   "stamp": "GETS PAID",
+   "hi": [
+    "$176 billion",
+    "paid"
+   ],
+   "lines": [
+    "Berkshire Hathaway holds $176 billion of other people's money.",
+    "And last year, it got paid $9.5 billion to hold it."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "HOW INSURANCE FLOAT WORKS",
+   "cards": [
+    {
+     "emoji": "💵",
+     "label": "PREMIUMS PAID NOW"
+    },
+    {
+     "emoji": "⏳",
+     "label": "CLAIMS PAID LATER"
+    }
+   ],
+   "hi": [
+    "now",
+    "later"
+   ],
+   "lines": [
+    "Here's how insurance float works.",
+    "Customers pay their premiums now.",
+    "Claims get paid later. In between, Berkshire invests it."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "176 BILLION",
+    "label": "OF FLOAT"
+   },
+   "ring": {
+    "value": "87%",
+    "label": "CLAIMS AND COSTS",
+    "pct": 87.1
+   },
+   "hi": [
+    "$176 billion",
+    "87 cents"
+   ],
+   "lines": [
+    "Its float hit $176 billion in 2025.",
+    "Claims and costs ate just over 87 cents of each premium dollar."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "PAID TWICE",
+   "left": {
+    "value": "$9.5B",
+    "label": "INSURING",
+    "num": 9.5,
+    "emoji": "🛡️"
+   },
+   "right": {
+    "value": "$15.3B",
+    "label": "INVESTING",
+    "num": 15.3,
+    "emoji": "📈"
+   },
+   "hi": [
+    "$9.5",
+    "$15.3"
+   ],
+   "lines": [
+    "So it gets paid twice. Insuring made $9.5 billion before tax.",
+    "Investing the float made another $15.3 billion."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "👴",
+   "stamp": "COST-FREE OVER TIME",
+   "pill": "THE ENGINE",
+   "card": "FLOAT",
+   "hi": [
+    "cost-free",
+    "engine"
+   ],
+   "lines": [
+    "Buffett wrote that float could be cost-free over time.",
+    "That cheap float is the engine behind Berkshire's investing."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🛡️",
+   "card": "FLOAT",
+   "answer": "CUSTOMERS FUND IT",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "borrow",
+    "customers"
+   ],
+   "lines": [
+    "Most investors borrow money and pay interest.",
+    "Berkshire's float is funded by customers, who pay for the privilege.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

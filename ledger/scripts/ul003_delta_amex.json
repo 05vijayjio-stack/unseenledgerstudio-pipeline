@@ -1,0 +1,151 @@
+{
+ "id": "ul003_delta_amex",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Amex Paid Delta More Than Delta's Whole Profit #delta #business",
+ "description": "American Express paid Delta $8.2 billion in 2025, more than Delta's entire $5.8 billion operating profit. Here's why an airline's most valuable product might be its miles.\n\nSources: Delta full-year 2025 results (Jan 13 2026: Amex remuneration $8.2B, up 11%; operating income $5,822M; over 1 million card acquisitions for the fourth year); Delta 2025 Form 10-K (selling miles to Amex is its most valuable contract; expects $10B over the next few years).\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "delta",
+  "american express",
+  "amex",
+  "skymiles",
+  "airlines",
+  "credit cards",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Delta Air Lines, December quarter and full year 2025 results, Jan 13 2026: American Express remuneration 'grew 11 percent to $8.2 billion'",
+  "Same release: 2025 GAAP operating income $5,822 million (adjusted $5,804 million); total revenue $63,364 million",
+  "Same release: 'more than 1 million acquisitions for the fourth consecutive year'",
+  "Delta 2025 Form 10-K (filed Feb 2026): 'Our most significant and valuable contract to sell miles relates to our co-brand credit card relationship with American Express'; 'remuneration from American Express totaled $8.2 billion' 'which we expect to grow to $10 billion over the next few years'",
+  "Comparison: $8.2B Amex remuneration > $5.8B operating income ($5,822M rounded down)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "✈️",
+   "tag": "$8.2B",
+   "pill": "FROM AMERICAN EXPRESS",
+   "stamp": "MORE THAN ITS PROFIT",
+   "hi": [
+    "$8.2",
+    "profit"
+   ],
+   "lines": [
+    "American Express paid Delta $8.2 billion last year.",
+    "That's more than Delta's entire operating profit."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "DELTA'S 2025",
+   "left": {
+    "value": "$8.2B",
+    "label": "FROM AMEX",
+    "num": 8.2,
+    "emoji": "💳"
+   },
+   "right": {
+    "value": "$5.8B",
+    "label": "ALL PROFIT",
+    "num": 5.822,
+    "emoji": "✈️"
+   },
+   "hi": [
+    "$8.2",
+    "$5.8"
+   ],
+   "lines": [
+    "Delta's 2025: $8.2 billion from Amex.",
+    "Its operating profit for the whole year: $5.8 billion."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🎟️",
+   "stamp": "DELTA SELLS MILES",
+   "pill": "THE REAL PRODUCT",
+   "card": "SKYMILES",
+   "hi": [
+    "miles",
+    "SkyMiles"
+   ],
+   "lines": [
+    "So what is Amex buying? Delta sells it miles.",
+    "SkyMiles are the real product here."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "HOW THE LOOP WORKS",
+   "cards": [
+    {
+     "emoji": "💳",
+     "label": "YOU SWIPE"
+    },
+    {
+     "emoji": "🎁",
+     "label": "AMEX BUYS MILES"
+    }
+   ],
+   "hi": [
+    "loop",
+    "buys miles"
+   ],
+   "lines": [
+    "Here's how the loop works.",
+    "You swipe your Delta Amex card.",
+    "Amex buys miles from Delta, and you fly Delta to spend them."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "1 MILLION+",
+    "label": "NEW CARDS A YEAR"
+   },
+   "ring": {
+    "value": "11%",
+    "label": "GROWTH IN 2025",
+    "pct": 11
+   },
+   "hi": [
+    "1 million",
+    "11%"
+   ],
+   "lines": [
+    "Over 1 million new cards a year, four years running.",
+    "And Amex payments saw 11% growth in 2025."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "💳",
+   "card": "SKYMILES",
+   "answer": "DELTA SELLS LOYALTY",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "$10 billion",
+    "loyalty"
+   ],
+   "lines": [
+    "Delta expects that to reach $10 billion within a few years.",
+    "The planes fill the seats. SkyMiles sell the loyalty.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

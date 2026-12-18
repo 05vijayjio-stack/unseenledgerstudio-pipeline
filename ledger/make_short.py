@@ -512,4 +512,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        raise
+    except BaseException as e:                       # a script that cannot render is set aside (ledger/skip.py)
+        if isinstance(e, SystemExit) and not e.code:
+            raise
+        if "--layout-check" not in sys.argv and "--stills" not in sys.argv:
+            import skip
+            skip.mark(Path(sys.argv[1]).stem, f"render: {type(e).__name__}: {e}")
+        raise

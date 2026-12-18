@@ -1,0 +1,147 @@
+{
+ "id": "ul013_ferrari_limits",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Why Ferrari Sells Fewer Cars Than It Could #ferrari #business",
+ "description": "Ferrari's order book stretches toward the end of 2027, yet it kept 2025 deliveries flat on purpose. It shipped 112 fewer cars and still grew revenue 7%, with 29.5% of sales left as operating profit.\n\nSources: Ferrari FY2025 results press release (Feb 10, 2026): shipments 13,640 (2024: 13,752), net revenues up 7%, EBIT margin 29.5%, order book 'extends towards the end of 2027', deliveries 'deliberately designed to be substantially flat'.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "ferrari",
+  "cars",
+  "business",
+  "scarcity",
+  "luxury",
+  "pricing power",
+  "shorts"
+ ],
+ "sources": [
+  "Ferrari FY2025 results press release, 10 Feb 2026: 'Shipments: 13,640 units (2024: 13,752)'; net revenues EUR 7,146M, up 7%; EBIT EUR 2,110M, margin 29.5%; net profit EUR 1,600M (2024: EUR 1,526M)",
+  "Same release: 'our order book extends towards the end of 2027'; 'Deliveries, at 13,640 units in the year, were deliberately designed to be substantially flat'; 'carefully-managed volume strategy'",
+  "Fewer cars = 13,752 - 13,640 = 112",
+  "More money per car: revenue up 7% while shipments fell 0.8% (13,640 vs 13,752), so revenue per car rose"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🏎️",
+   "tag": "2027",
+   "stamp": "ON PURPOSE",
+   "hi": [
+    "2027",
+    "on purpose"
+   ],
+   "lines": [
+    "Ferrari's order book stretches toward the end of 2027.",
+    "Yet last year it kept deliveries flat, on purpose."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "CARS SHIPPED",
+   "left": {
+    "value": "13,752",
+    "label": "IN 2024",
+    "num": 13752,
+    "emoji": "🏎️"
+   },
+   "right": {
+    "value": "13,640",
+    "label": "IN 2025",
+    "num": 13640,
+    "emoji": "🏎️"
+   },
+   "hi": [
+    "13,752",
+    "13,640"
+   ],
+   "lines": [
+    "Cars shipped in 2024: 13,752.",
+    "In 2025: 13,640. That's 112 fewer, by choice."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "+7%",
+    "label": "REVENUE"
+   },
+   "ring": {
+    "value": "29.5%",
+    "label": "OPERATING PROFIT",
+    "pct": 29.5
+   },
+   "hi": [
+    "7%",
+    "29.5%"
+   ],
+   "lines": [
+    "Yet revenue still rose 7%, with fewer cars.",
+    "And 29.5% of every sale was operating profit."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🏎️",
+   "stamp": "FEWER CARS",
+   "pill": "MORE PROFIT",
+   "card": "SCARCITY",
+   "hi": [
+    "fewer",
+    "scarcity"
+   ],
+   "lines": [
+    "Fewer cars, more money per car.",
+    "More profit, because scarcity protects the price."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "WHY HOLD BACK",
+   "cards": [
+    {
+     "emoji": "📋",
+     "label": "ORDERS INTO 2027"
+    },
+    {
+     "emoji": "💎",
+     "label": "BRAND STAYS RARE"
+    }
+   ],
+   "hi": [
+    "2027",
+    "rare"
+   ],
+   "tail": 0.8,
+   "lines": [
+    "So why hold back, and not build more?",
+    "Orders already run into 2027.",
+    "And every car you don't build keeps the brand rare."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🏎️",
+   "card": "RARITY",
+   "answer": "RARITY IS THE ENGINE",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "rarity",
+    "engine"
+   ],
+   "lines": [
+    "Ferrari could build more cars, but each extra one makes the rest less special.",
+    "Rarity is the engine of its profit.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

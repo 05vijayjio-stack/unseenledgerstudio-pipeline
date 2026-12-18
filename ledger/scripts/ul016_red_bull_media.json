@@ -1,0 +1,145 @@
+{
+ "id": "ul016_red_bull_media",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Red Bull Is a Media Company That Sells Drinks #redbull #business",
+ "description": "Red Bull sold almost 14 billion cans in 2025, but its real engine is attention: football clubs, Formula 1, its own media house, and stunts that move sales. One skydive stunt cost a reported $50 million, and sales rose 7% in the six months after.\n\nSources: Red Bull (2025 cans sold: 13.969 billion); Bloomberg via GuruFocus (Jan 2026) on teams owned; Front Office Sports (Mar 2022) on the Stratos stunt, Red Bull Media House and the estimated 30% marketing spend.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "red bull",
+  "marketing",
+  "business",
+  "media",
+  "formula 1",
+  "brand",
+  "shorts"
+ ],
+ "sources": [
+  "Red Bull, 'How many cans does Red Bull sell worldwide?': 'a total of 13.969 billion cans of Red Bull were sold worldwide' in 2025 (almost 14 billion)",
+  "GuruFocus (Bloomberg), Jan 2026: Red Bull owns football clubs in Germany, New York and Brazil, a majority stake in BORA-Hansgrohe and a Formula 1 team; 'almost 14 billion cans' in 2025",
+  "Front Office Sports, 20 Mar 2022: 'assumed that the company spends roughly 30% of its revenues on marketing'; Red Bull Media House; the Stratos stunt reportedly cost seven years of R&D and $50 million and was followed by a 7% sales increase in six months"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🥫",
+   "tag": "14 BN",
+   "stamp": "NOT A DRINK COMPANY",
+   "hi": [
+    "14 billion",
+    "drink company"
+   ],
+   "lines": [
+    "Red Bull sold almost 14 billion cans last year.",
+    "But it's not really a drink company."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "📺",
+   "stamp": "A MEDIA COMPANY",
+   "pill": "THE CANS",
+   "card": "THE MERCH",
+   "hi": [
+    "media",
+    "merch"
+   ],
+   "lines": [
+    "It's a media company.",
+    "And the cans are the merch."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "WHAT IT OWNS",
+   "cards": [
+    {
+     "emoji": "⚽",
+     "label": "FOOTBALL CLUBS"
+    },
+    {
+     "emoji": "🏎️",
+     "label": "FORMULA 1 TEAM"
+    }
+   ],
+   "hi": [
+    "football",
+    "Formula 1"
+   ],
+   "tail": 0.8,
+   "lines": [
+    "Look at what it owns.",
+    "Football clubs in Germany, New York and Brazil.",
+    "A Formula 1 team, and its own Red Bull Media House."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "$50.0M",
+    "label": "ONE SKYDIVE STUNT"
+   },
+   "ring": {
+    "value": "7%",
+    "label": "SALES JUMP",
+    "pct": 7
+   },
+   "hi": [
+    "$50",
+    "7%"
+   ],
+   "lines": [
+    "One skydive stunt cost a reported $50 million.",
+    "Sales jumped 7% in the next six months."
+   ]
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "MARKETING",
+    "value": "30%",
+    "num": 30
+   },
+   "whole": {
+    "label": "REVENUE",
+    "value": "ALL",
+    "num": 100
+   },
+   "verdict": "AN ESTIMATE",
+   "hi": [
+    "30%",
+    "marketing"
+   ],
+   "lines": [
+    "Marketing gets roughly 30%.",
+    "That's 30% of all its revenue.",
+    "At least, that's the estimate, since Red Bull is private."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🥫",
+   "card": "ATTENTION",
+   "answer": "IT SELLS ATTENTION",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "attention",
+    "drink"
+   ],
+   "lines": [
+    "Red Bull owns the action, so it never has to rent attention.",
+    "It sells attention, and the drink comes with it.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

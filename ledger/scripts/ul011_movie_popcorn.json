@@ -1,0 +1,146 @@
+{
+ "id": "ul011_movie_popcorn",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Why Movie Popcorn Costs So Much #movies #business",
+ "description": "At Cinemark's US theaters, 58% of ticket money went to film rentals and advertising in 2025. On snacks, the theater kept about 81 cents of every dollar after supplies, so your popcorn earns it more than your ticket.\n\nSources: Cinemark fourth quarter and full year 2025 results, US segment (admissions $1,266.0M, film rentals and advertising $733.8M, concessions $998.2M, concession supplies $188.3M, average ticket $10.52, concessions per patron $8.30). Kept per dollar and per person are derived from these figures.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "movie theater",
+  "popcorn",
+  "cinemark",
+  "business",
+  "concessions",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Cinemark Q4 and full year 2025 results (Feb 2026), US segment: admissions revenue $1,266.0M; film rentals and advertising $733.8M; concession revenue $998.2M; concession supplies $188.3M; average ticket price $10.52; concession revenue per patron $8.30; attendance 120.3M",
+  "Film rentals and advertising share = $733.8M / $1,266.0M = 58.0%",
+  "Kept per ticket dollar = 1 - 0.580 = 42.0 cents; kept per snack dollar after supplies = 1 - ($188.3M / $998.2M) = 1 - 0.189 = 81.1 cents",
+  "Per person: ticket $10.52 x 0.420 = $4.42 kept; snacks $8.30 x 0.811 = $6.73 kept (before staff, rent and other theater costs)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🍿",
+   "tag": "$8.30",
+   "stamp": "SNACKS WIN",
+   "hi": [
+    "$8.30",
+    "ticket"
+   ],
+   "lines": [
+    "A theater keeps more from your $8.30 of snacks than from your ticket.",
+    "The snacks win, not the movie."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "$10.52",
+    "label": "AVERAGE TICKET"
+   },
+   "ring": {
+    "value": "58%",
+    "label": "TO FILM RENTALS",
+    "pct": 58
+   },
+   "hi": [
+    "$10.52",
+    "58%"
+   ],
+   "lines": [
+    "Cinemark's average US ticket last year: $10.52.",
+    "But 58% of ticket money went to film rentals and ads."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "left": {
+    "value": "42¢",
+    "label": "PER TICKET DOLLAR",
+    "num": 42,
+    "emoji": "🎟️"
+   },
+   "right": {
+    "value": "81¢",
+    "label": "PER SNACK DOLLAR",
+    "num": 81,
+    "emoji": "🍿"
+   },
+   "hi": [
+    "42",
+    "81"
+   ],
+   "lines": [
+    "Per ticket dollar, the theater keeps about 42 cents.",
+    "Per snack dollar, after supplies, about 81 cents."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "PER MOVIEGOER",
+   "cards": [
+    {
+     "emoji": "🎟️",
+     "label": "TICKET: $4.42"
+    },
+    {
+     "emoji": "🍿",
+     "label": "SNACKS: $6.73"
+    }
+   ],
+   "hi": [
+    "$4.42",
+    "$6.73"
+   ],
+   "lines": [
+    "Now per moviegoer.",
+    "The ticket leaves the theater about $4.42.",
+    "The snacks leave about $6.73."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🍿",
+   "stamp": "WHY SO PRICEY?",
+   "pill": "STUDIOS TAKE TICKETS",
+   "card": "THE BILLS",
+   "hi": [
+    "studios",
+    "bills"
+   ],
+   "lines": [
+    "So why is popcorn so pricey?",
+    "Studios take a big cut of tickets, so popcorn pays the bills."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🍿",
+   "card": "SNACK BAR",
+   "answer": "THE MOVIE SELLS THE POPCORN",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "movie",
+    "snack bar"
+   ],
+   "lines": [
+    "The movie gets you in the door.",
+    "The movie sells the popcorn, and the snack bar pays.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

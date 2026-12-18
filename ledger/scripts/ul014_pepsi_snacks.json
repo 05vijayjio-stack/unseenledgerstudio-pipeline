@@ -1,0 +1,155 @@
+{
+ "id": "ul014_pepsi_snacks",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Pepsi Is Secretly a Chip Company #pepsi #business",
+ "description": "In North America, PepsiCo's drinks and snacks bring in almost the same sales. But in 2025 the snacks earned almost double the profit, so the chips pay the bills.\n\nSources: PepsiCo fourth quarter and full year 2025 earnings release (PepsiCo Foods North America net revenue $27,528M, core operating profit $6,545M; PepsiCo Beverages North America net revenue $28,197M, core operating profit $3,285M; reported operating profit $6,173M and $1,089M). Cents per dollar = core operating profit / net revenue.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "pepsi",
+  "pepsico",
+  "frito-lay",
+  "snacks",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "PepsiCo Q4 and full year 2025 earnings release (Feb 2026): PepsiCo Foods North America (PFNA) net revenue $27,528M; PepsiCo Beverages North America (PBNA) net revenue $28,197M; total net revenue $93,925M",
+  "Same release, A-11: reported operating profit PFNA $6,173M, PBNA $1,089M; core (non-GAAP, before restructuring, impairment and other one-off items) operating profit PFNA $6,545M, PBNA $3,285M",
+  "Core ratio = $6,545M / $3,285M = 1.99 (almost double); reported ratio = 5.7",
+  "Cents per dollar (core): snacks $6,545M / $27,528M = 23.8 cents (over 23 cents); drinks $3,285M / $28,197M = 11.65 cents (under 12 cents)",
+  "PFNA is PepsiCo's North American snack unit (formerly Frito-Lay North America), maker of Lay's, Doritos and Cheetos"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🍟",
+   "tag": "CHIPS",
+   "stamp": "A SNACK COMPANY",
+   "hi": [
+    "chips",
+    "snack"
+   ],
+   "lines": [
+    "In North America, PepsiCo makes almost twice the profit from chips as from drinks.",
+    "Pepsi is secretly a snack company."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "left": {
+    "value": "$28.2B",
+    "label": "DRINK SALES",
+    "num": 28.197,
+    "emoji": "🥤"
+   },
+   "right": {
+    "value": "$27.5B",
+    "label": "SNACK SALES",
+    "num": 27.528,
+    "emoji": "🍟"
+   },
+   "hi": [
+    "$28.2",
+    "$27.5"
+   ],
+   "lines": [
+    "Last year, North American drink sales hit $28.2 billion.",
+    "Snack sales: $27.5 billion. Almost the same."
+   ]
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "DRINKS PROFIT",
+    "value": "$3.3B",
+    "num": 3.285
+   },
+   "whole": {
+    "label": "SNACKS PROFIT",
+    "value": "$6.5B",
+    "num": 6.545
+   },
+   "verdict": "ALMOST DOUBLE",
+   "hi": [
+    "$3.3",
+    "$6.5"
+   ],
+   "lines": [
+    "But before one-off charges, drinks made $3.3 billion profit.",
+    "Snacks made $6.5 billion profit.",
+    "Almost double."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "23¢+",
+    "label": "PER SNACK DOLLAR"
+   },
+   "ring": {
+    "value": "<12¢",
+    "label": "PER DRINK DOLLAR",
+    "pct": 11.65
+   },
+   "hi": [
+    "23 cents",
+    "12"
+   ],
+   "lines": [
+    "Each snack dollar keeps over 23 cents in profit.",
+    "Each drink dollar keeps under 12 cents, about half."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "THE SNACK SIDE",
+   "cards": [
+    {
+     "emoji": "🥔",
+     "label": "LAY'S"
+    },
+    {
+     "emoji": "🌽",
+     "label": "DORITOS, CHEETOS"
+    }
+   ],
+   "hi": [
+    "Doritos",
+    "Cheetos"
+   ],
+   "lines": [
+    "So who carries the snack side? Brands you know.",
+    "Lay's potato chips.",
+    "Plus Doritos and Cheetos."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🥤",
+   "card": "THE CHIPS",
+   "answer": "THE CHIPS PAY THE BILLS",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "famous",
+    "bills"
+   ],
+   "lines": [
+    "The soda is the famous name on the shelf.",
+    "But the chips pay the bills.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

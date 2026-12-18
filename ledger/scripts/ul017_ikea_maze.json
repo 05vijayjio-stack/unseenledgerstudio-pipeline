@@ -1,0 +1,145 @@
+{
+ "id": "ul017_ikea_maze",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Why IKEA Makes You Walk the Whole Store #ikea #business",
+ "description": "IKEA's winding layout walks you past its whole catalog and through the marketplace, where a professor who studied it says a staggering share of purchases are impulse buys. Stores still drew 915 million visits last year.\n\nSources: IKEA newsroom, Oct 2026 FY25 retail sales (44.6 billion euros, 915 million store visits up from 899 million, online 28% of turnover); TIME, quoting UCL professor Alan Penn on the layout; The Hustle, Jun 2024, on Penn's UCL affiliation.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "ikea",
+  "store layout",
+  "impulse buying",
+  "retail",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "IKEA newsroom, IKEA retail sales FY25 (Oct 16 2025): total IKEA retail sales EUR 44.6 billion; 'Visitation to stores rose to 915 million from 899 million'; online sales 28% of IKEA turnover",
+  "TIME NewsFeed, 'How IKEA Seduces Its Customers: By Trapping Them', quoting Alan Penn: the path is 'effectively their catalog in physical form'; 'You're directed through their marketplace area where a staggering amount of purchases are impulse buys'; 'Because the layout is so confusing you know you won't be able to go back and get it later'",
+  "The Hustle, Jun 24 2024: cites interviews with Alan Penn (UCL)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🛋️",
+   "tag": "MAZE",
+   "stamp": "BUY IT NOW",
+   "hi": [
+    "maze",
+    "now"
+   ],
+   "lines": [
+    "IKEA's maze is on purpose, says a UCL professor.",
+    "You buy it now, knowing you won't be able to go back and get it later."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "44.6B",
+    "label": "EUROS IN SALES"
+   },
+   "ring": {
+    "value": "28%",
+    "label": "SALES ONLINE",
+    "pct": 28
+   },
+   "hi": [
+    "44.6",
+    "28%"
+   ],
+   "lines": [
+    "Last year, IKEA made 44.6 billion euros in sales.",
+    "Only 28% of sales came online. The store still rules."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "THE LAYOUT",
+   "cards": [
+    {
+     "emoji": "📖",
+     "label": "PHYSICAL CATALOG"
+    },
+    {
+     "emoji": "🛒",
+     "label": "THE MARKETPLACE"
+    }
+   ],
+   "hi": [
+    "catalog",
+    "marketplace"
+   ],
+   "lines": [
+    "Look at the layout.",
+    "Professor Alan Penn calls it their catalog in physical form.",
+    "Then you're directed through the marketplace area."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🛍️",
+   "stamp": "THE MONEY STEP",
+   "pill": "A STAGGERING AMOUNT",
+   "card": "IMPULSE BUYS",
+   "hi": [
+    "staggering",
+    "impulse"
+   ],
+   "lines": [
+    "That's the money step.",
+    "Penn says a staggering amount of purchases there are impulse buys."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "left": {
+    "value": "899 M",
+    "label": "VISITS YEAR BEFORE",
+    "num": 899,
+    "emoji": "🚶"
+   },
+   "right": {
+    "value": "915 M",
+    "label": "VISITS LAST YEAR",
+    "num": 915,
+    "emoji": "🏬"
+   },
+   "hi": [
+    "899",
+    "915"
+   ],
+   "lines": [
+    "Store visits the year before: 899 million.",
+    "Visits last year: 915 million, and still growing."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🛋️",
+   "card": "THE MAZE",
+   "answer": "THE MAZE IS THE SALESPERSON",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "maze",
+    "salesperson"
+   ],
+   "lines": [
+    "IKEA doesn't need pushy salespeople.",
+    "The maze itself is the salesperson.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "id": "ul027_spotify_payouts",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Where Your Spotify Money Actually Goes #spotify #business",
+ "description": "Spotify paid the music industry over $11 billion in 2025, almost 70 cents of every music dollar it takes in. Here's why a company that rents its whole catalog can only win on scale.\n\nSources: Spotify Q4 2025 results (Feb 10 2026: over $11B paid to the music industry in 2025; 751M monthly users; 290M Premium subscribers); Spotify Q4 2025 prepared remarks (full-year operating margin 13%); Music Week (nearly $70B paid all-time; 'almost 70% of what we take in').\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "spotify",
+  "music streaming",
+  "royalties",
+  "music industry",
+  "subscriptions",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Spotify Q4 2025 earnings, Feb 10 2026: 'In 2025, we paid out more than $11 billion to the music industry'; MAUs '751 million'; Premium subscribers '290 million'",
+  "Music Week, 2026: Spotify has paid 'nearly $70 billion' to the music industry all-time; 'Spotify pays out two-thirds of all music revenue to the industry - almost 70% of what we take in'",
+  "Spotify Q4 2025 prepared remarks: 'Operating Income grew in excess of 50% to deliver a Full Year margin of 13%' (13 cents of operating profit per dollar of total revenue)",
+  "Paying share = 290M / 751M = 38.6% (over 38%)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🎧",
+   "tag": "2025",
+   "pill": "OVER $11 BILLION",
+   "stamp": "$70 BILLION",
+   "hi": [
+    "$11 billion",
+    "$70 billion"
+   ],
+   "lines": [
+    "In 2025, Spotify paid the music industry over $11 billion.",
+    "Nearly $70 billion since it launched."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "WHERE THE MONEY GOES",
+   "left": {
+    "value": "70¢",
+    "label": "TO MUSIC",
+    "num": 70,
+    "emoji": "🎵"
+   },
+   "right": {
+    "value": "13¢",
+    "label": "PROFIT",
+    "num": 13,
+    "emoji": "💚"
+   },
+   "hi": [
+    "70 cents",
+    "13 cents"
+   ],
+   "lines": [
+    "Where the money goes: almost 70 cents of each music dollar, to music owners.",
+    "Spotify's operating profit last year: 13 cents per dollar."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "751 MILLION",
+    "label": "MONTHLY USERS"
+   },
+   "ring": {
+    "value": "38%",
+    "label": "PAY FOR PREMIUM",
+    "pct": 38.6
+   },
+   "hi": [
+    "751 million",
+    "38%"
+   ],
+   "lines": [
+    "Spotify has 751 million monthly users.",
+    "290 million pay for Premium. That's over 38%."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🎵",
+   "stamp": "NOT ITS SONGS",
+   "pill": "LABELS TAKE THE CUT",
+   "card": "LICENSED",
+   "hi": [
+    "own",
+    "licenses"
+   ],
+   "lines": [
+    "The catch: the songs are not its own.",
+    "Spotify licenses them, so labels take the biggest cut."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "WHO GETS PAID FIRST",
+   "cards": [
+    {
+     "emoji": "💿",
+     "label": "RECORD LABELS"
+    },
+    {
+     "emoji": "✍️",
+     "label": "PUBLISHERS"
+    }
+   ],
+   "hi": [
+    "first",
+    "left"
+   ],
+   "lines": [
+    "So who gets paid first?",
+    "Record labels, for the recordings.",
+    "Publishers, for the songs. Spotify gets what's left."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🎧",
+   "card": "RENTED MUSIC",
+   "answer": "SCALE BEATS THE CUT",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "scale",
+    "rents"
+   ],
+   "lines": [
+    "When 70 cents goes out, only scale beats the cut.",
+    "Spotify rents the music and wins on 290 million paying fans.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

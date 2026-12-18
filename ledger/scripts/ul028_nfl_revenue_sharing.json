@@ -1,0 +1,147 @@
+{
+ "id": "ul028_nfl_revenue_sharing",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Why the NFL Splits $14.5 Billion Equally #nfl #business",
+ "description": "The NFL earned $14.5 billion in national revenue last season and split it equally: $453.2 million per team, whether it plays in New York or Green Bay. Equal shares keep small markets competitive, and a competitive league is worth more to everyone.\n\nSources: Green Bay Packers financial report via Packers.com and Front Office Sports (July 24, 2026); EssentiallySports (Nov 2026) on the equal split, its 1961 start under Pete Rozelle, and media deals of nearly $110 billion through 2033.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "nfl",
+  "football",
+  "business",
+  "revenue sharing",
+  "tv rights",
+  "green bay packers",
+  "shorts"
+ ],
+ "sources": [
+  "Packers.com, 24 July 2026: national revenue of $453.2 million, a record, up $20.6 million or 4.8% from the prior year",
+  "Front Office Sports, 24 July 2026: 'equal share of $453.2 million from the league'; 'the NFL generated about $14.5 billion in national revenue'",
+  "EssentiallySports, 18 Nov 2026: the league 'divides it equally among all 32 teams' 'regardless of its size, popularity, or market'; equal sharing of national TV revenue began in 1961 under Commissioner Pete Rozelle to 'prevent teams in smaller markets from falling behind financially'; media deals worth nearly $110 billion with CBS, NBC, FOX, ESPN and Amazon through the 2033 season; Green Bay 'a much smaller market'"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🏈",
+   "tag": "32",
+   "stamp": "SAME CHECK",
+   "hi": [
+    "$14.5",
+    "32",
+    "same check"
+   ],
+   "lines": [
+    "The NFL brought in $14.5 billion and split it equally, 32 ways.",
+    "Small-market Green Bay gets the same check as New York."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "$453.2M",
+    "label": "PER TEAM"
+   },
+   "ring": {
+    "value": "4.8%",
+    "label": "RAISE IN A YEAR",
+    "pct": 4.8
+   },
+   "hi": [
+    "$453.2",
+    "4.8%"
+   ],
+   "lines": [
+    "Each team got $453.2 million, before selling a single ticket.",
+    "That's up 4.8% in a single year."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "WHERE IT COMES FROM",
+   "cards": [
+    {
+     "emoji": "📺",
+     "label": "TV DEALS"
+    },
+    {
+     "emoji": "🤝",
+     "label": "SPONSORS"
+    }
+   ],
+   "hi": [
+    "TV deals",
+    "sponsors"
+   ],
+   "tail": 0.8,
+   "lines": [
+    "Where does it come from?",
+    "Mostly national TV deals.",
+    "Plus sponsors and licensing."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "TV MONEY",
+   "left": {
+    "value": "$14.5B",
+    "label": "ONE SEASON",
+    "num": 14.5,
+    "emoji": "🏈"
+   },
+   "right": {
+    "value": "$110 BN",
+    "label": "TV TO 2033",
+    "num": 110,
+    "emoji": "📺"
+   },
+   "hi": [
+    "$14.5",
+    "$110"
+   ],
+   "lines": [
+    "One season: $14.5 billion.",
+    "Its TV deals through 2033: nearly $110 billion."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🏟️",
+   "stamp": "SINCE 1961",
+   "pill": "SMALL MARKETS",
+   "card": "STAY IN THE GAME",
+   "hi": [
+    "1961",
+    "small markets"
+   ],
+   "lines": [
+    "Equal sharing started in 1961, under Pete Rozelle.",
+    "So small markets stay in the game."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🏈",
+   "card": "EQUAL SHARES",
+   "answer": "A STRONGER LEAGUE",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "equal shares",
+    "stronger league"
+   ],
+   "lines": [
+    "Equal shares mean any team can build a winner.",
+    "Close races keep every fan watching, and that builds a stronger league.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

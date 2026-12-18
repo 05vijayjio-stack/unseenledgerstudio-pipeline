@@ -1,0 +1,149 @@
+{
+ "id": "ul019_planet_fitness",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Why Planet Fitness Wants You to Skip the Gym #planetfitness #business",
+ "description": "Planet Fitness averages over 7,000 members per club, but NPR reported most of its gyms hold around 300 people. The model works because most members rarely show up, and every one of them still pays.\n\nSources: Planet Fitness 2025 results (about 20.8 million members, 2,896 clubs); NPR Planet Money (Dec 2014) on club capacity and no-shows; CBS News (May 2024) on the $10 to $15 Classic price and Black Card share.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "planet fitness",
+  "gym",
+  "business",
+  "subscription",
+  "membership",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Planet Fitness Q4 and FY2025 results: 'approximately 20.8 million' members; 2,896 clubs system-wide at year-end",
+  "Members per club = 20.8M / 2,896 = 7,182 (over 7,000)",
+  "NPR, 30 Dec 2014: 'Most of its gyms can hold around 300 people.'; 'Planet Fitness can do this because it knows that members won't show up.'",
+  "CBS News, 9 May 2024: Classic Card '$10 it had been priced at since 1998' rising to '$15 per month' for new members; Black Card tier is where 'more than 60%' of members join",
+  "Years at $10 = 2024 - 1998 = 26",
+  "At most 300 / 7,182 = 4.2% of a club's members fit inside at once, so most are not there at any moment"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🏋️",
+   "tag": "SKIP",
+   "stamp": "NO-SHOWS",
+   "hi": [
+    "skip",
+    "show up"
+   ],
+   "lines": [
+    "Planet Fitness is counting on you to skip the gym.",
+    "As NPR put it, it knows members won't show up."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "ONE CLUB",
+   "left": {
+    "value": "7,000+",
+    "label": "MEMBERS",
+    "num": 7182,
+    "emoji": "🧍"
+   },
+   "right": {
+    "value": "300",
+    "label": "FIT AT ONCE",
+    "num": 300,
+    "emoji": "🚪"
+   },
+   "hi": [
+    "7,000",
+    "300"
+   ],
+   "lines": [
+    "One club averages over 7,000 members.",
+    "But NPR found most clubs fit around 300 at once."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "20.8M",
+    "label": "MEMBERS"
+   },
+   "ring": {
+    "value": "60%+",
+    "label": "BLACK CARD",
+    "pct": 60
+   },
+   "hi": [
+    "20.8",
+    "60%"
+   ],
+   "lines": [
+    "That's 20.8 million members in total.",
+    "And over 60% pick the pricier Black Card."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "💳",
+   "stamp": "$10 FOR 26 YEARS",
+   "pill": "NOW $15",
+   "card": "TOO CHEAP TO QUIT",
+   "hi": [
+    "$10",
+    "$15"
+   ],
+   "lines": [
+    "Its basic plan cost $10 a month for 26 years.",
+    "Now it's $15 for new members, still too cheap to quit."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "WHY IT WORKS",
+   "cards": [
+    {
+     "emoji": "🛋️",
+     "label": "MOST AREN'T THERE"
+    },
+    {
+     "emoji": "💸",
+     "label": "EVERYONE PAYS"
+    }
+   ],
+   "hi": [
+    "aren't there",
+    "pays"
+   ],
+   "tail": 0.8,
+   "lines": [
+    "Here's why it works.",
+    "At any moment, most members aren't there.",
+    "But everyone pays, every month."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🏋️",
+   "card": "THE NO-SHOWS",
+   "answer": "NO-SHOWS PAY FOR THE GYM",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "no-shows",
+    "gym"
+   ],
+   "lines": [
+    "The people who show up get a cheap, empty gym.",
+    "The no-shows pay for the gym.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "id": "ul024_amazon_cash_cycle",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Amazon Gets Your Money Before It Pays Suppliers #amazon #business",
+ "description": "At the end of 2025, Amazon had $121.9 billion of unpaid bills against just $38.3 billion of inventory. Here's how selling first and paying later turns suppliers into Amazon's bank.\n\nSources: Amazon Q4 2025 results balance sheet (Dec 31 2025: inventories $38.3B, accounts payable $121.9B; 2025 cost of sales $356.4B); Amazon 2025 Form 10-K ('We seek to turn inventory quickly and collect from consumers before our payments to vendors and sellers become due'). Day counts are rough year-end math.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "amazon",
+  "cash flow",
+  "working capital",
+  "suppliers",
+  "retail",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Amazon.com Q4 2025 results (Feb 2026), balance sheet Dec 31 2025: inventories $38,325M; accounts payable $121,909M; full-year 2025 cost of sales $356,414M",
+  "Amazon 2025 Form 10-K, Item 7: 'We seek to turn inventory quickly and collect from consumers before our payments to vendors and sellers become due'; consumer receivables 'settle quickly' (consumers mostly pay by credit card)",
+  "Payables vs inventory: $121,909M / $38,325M = 3.18 (over 3 times)",
+  "Inventory days = $38,325M / $356,414M x 365 = 39.2 days (about 39); payable days = $121,909M / $356,414M x 365 = 124.8 days (about 125); gap = 124.8 - 39.2 = 85.6 days (over 85). Rough, from year-end balances"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "📦",
+   "tag": "BILLS",
+   "pill": "$121.9 BILLION UNPAID",
+   "stamp": "3 TIMES",
+   "hi": [
+    "$121.9 billion",
+    "3 times"
+   ],
+   "lines": [
+    "Amazon is sitting on $121.9 billion of unpaid bills.",
+    "That's over 3 times the $38.3 billion of stock it holds."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "AT YEAR END 2025",
+   "left": {
+    "value": "$38.3B",
+    "label": "INVENTORY",
+    "num": 38.325,
+    "emoji": "📦"
+   },
+   "right": {
+    "value": "$121.9B",
+    "label": "UNPAID BILLS",
+    "num": 121.909,
+    "emoji": "🧾"
+   },
+   "hi": [
+    "$38.3",
+    "$121.9"
+   ],
+   "lines": [
+    "At year end 2025, inventory: $38.3 billion.",
+    "Bills it hadn't paid yet: $121.9 billion."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "THE CASH TRICK",
+   "cards": [
+    {
+     "emoji": "💳",
+     "label": "YOU PAY FAST"
+    },
+    {
+     "emoji": "⏳",
+     "label": "SUPPLIERS WAIT"
+    }
+   ],
+   "hi": [
+    "trick",
+    "later"
+   ],
+   "lines": [
+    "Here's the cash trick.",
+    "You pay fast, usually by card.",
+    "Its suppliers wait to get paid later."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "STOCK SELLS IN",
+    "value": "39 DAYS",
+    "num": 39.2
+   },
+   "whole": {
+    "label": "BILLS PAID IN",
+    "value": "125 DAYS",
+    "num": 124.8
+   },
+   "verdict": "85+ DAYS OF CASH",
+   "hi": [
+    "39 days",
+    "125 days"
+   ],
+   "lines": [
+    "Rough math from its books: stock sells in about 39 days.",
+    "But its bills get paid in about 125 days.",
+    "That's over 85 days holding cash it owes to others."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🏪",
+   "stamp": "PAY FIRST",
+   "pill": "AMAZON FLIPS IT",
+   "card": "SELL FIRST",
+   "hi": [
+    "pay",
+    "flips"
+   ],
+   "lines": [
+    "Most stores pay first and sell later.",
+    "Amazon flips it: sell first, pay later."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "📦",
+   "card": "SELL FIRST",
+   "answer": "SUPPLIERS FUND THE GROWTH",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "growth",
+    "suppliers"
+   ],
+   "lines": [
+    "That gap hands Amazon cash it can spend on growth.",
+    "Sell first, pay later, and let suppliers fund the machine.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "id": "ul004_printer_ink",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Why Printer Ink Costs More Than Champagne #hp #business",
+ "description": "Some printer ink has cost over 7 times more than Dom Perignon, drop for drop. Here's why: HP sold $5.7 billion of printers last year but $10.8 billion of ink and toner, and its printing arm out-earned its PCs.\n\nSources: Which? (Sept 2022) on ink vs Dom Perignon per ml; HP fiscal 2026 results (supplies $10.8B, printing hardware $5.7B, printing operating profit $3.08B, PC operating profit $1.93B on $44B); HP CEO Enrique Lores on CNBC via The Register (Jan 2024).\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "hp",
+  "printer ink",
+  "business",
+  "razor and blades",
+  "business model",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Which?, 23 Sept 2022: Epson ink '£1.78 per ml' vs Dom Perignon '24p per ml'; ink 'over seven times more expensive per ml' than the champagne",
+  "The Register, 19 Jan 2024 (Enrique Lores on CNBC): 'Every time a customer buys a printer, it's an investment for us' ... 'if that customer doesn't print enough or doesn't use our supplies, it's a bad investment.'",
+  "HP fiscal 2026 results (12 months to Oct 31 2026): Supplies net revenue $10,806M; Commercial printing hardware $4,603M; Consumer printing hardware $1,137M; Printing net revenue $16,546M; Printing earnings from operations $3,078M; Personal Systems net revenue $43,982M, earnings from operations $1,927M",
+  "Printer hardware = $4,603M + $1,137M = $5,740M (about $5.7 billion)",
+  "Supplies share of printing = $10,806M / $16,546M = 65.3%"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🖨️",
+   "tag": "7×",
+   "stamp": "HP INK",
+   "hi": [
+    "7 times",
+    "bad investment"
+   ],
+   "lines": [
+    "Some printer ink costs over 7 times more than Dom Perignon champagne.",
+    "And HP's CEO called customers who skip HP ink a bad investment."
+   ],
+   "pill": "A BAD INVESTMENT"
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🖨️",
+   "stamp": "THE PRINTER IS BAIT",
+   "pill": "THE REAL PRODUCT",
+   "card": "INK",
+   "hi": [
+    "bait",
+    "ink"
+   ],
+   "lines": [
+    "The printer is the bait.",
+    "The real product is the ink."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "HP LAST YEAR",
+   "left": {
+    "value": "$5.7B",
+    "label": "PRINTERS",
+    "num": 5.74,
+    "emoji": "🖨️"
+   },
+   "right": {
+    "value": "$10.8B",
+    "label": "INK AND TONER",
+    "num": 10.806,
+    "emoji": "🖋️"
+   },
+   "hi": [
+    "$5.7",
+    "$10.8"
+   ],
+   "lines": [
+    "Last year, HP sold $5.7 billion of printers.",
+    "But it sold $10.8 billion of ink and toner."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "THE TRICK",
+   "cards": [
+    {
+     "emoji": "🛒",
+     "label": "SOLD ONCE"
+    },
+    {
+     "emoji": "🔁",
+     "label": "BOUGHT FOREVER"
+    }
+   ],
+   "hi": [
+    "once",
+    "forever"
+   ],
+   "tail": 0.8,
+   "lines": [
+    "Here's the trick.",
+    "A printer is sold once.",
+    "Ink is bought forever."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "$16.5B",
+    "label": "PRINTING SALES"
+   },
+   "ring": {
+    "value": "65%",
+    "label": "INK AND TONER",
+    "pct": 65.3
+   },
+   "hi": [
+    "16.5",
+    "65%"
+   ],
+   "lines": [
+    "All of HP printing sold $16.5 billion.",
+    "65% of that was ink and toner."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "PROFIT",
+   "left": {
+    "value": "$1.9B",
+    "label": "PCS",
+    "num": 1.927,
+    "emoji": "💻"
+   },
+   "right": {
+    "value": "$3.08B",
+    "label": "PRINTING",
+    "num": 3.078,
+    "emoji": "🖨️"
+   },
+   "hi": [
+    "$44",
+    "$3"
+   ],
+   "lines": [
+    "HP PCs sold $44 billion, for $1.9 billion of profit.",
+    "Printing sold far less, yet made over $3 billion."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🖨️",
+   "card": "INK",
+   "answer": "THE PRINTER SELLS THE INK",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "printer",
+    "ink"
+   ],
+   "lines": [
+    "The cheap printer is just the doorway.",
+    "The printer sells the ink, and the ink pays the bills.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+{
+ "id": "ul030_tesla_credits",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Over Half of Tesla's 2025 Profit Came From Credits #tesla #business",
+ "description": "In 2025 Tesla made $1.99 billion selling regulatory credits, more than half of its $3.79 billion net income. Here's how emissions rules became a revenue stream, and why it's shrinking.\n\nSources: Tesla 2025 Form 10-K (how credits are earned and sold); carboncredits.com on Tesla's 2025 credit revenue (quarters $595M, $439M, $417M, $542M; down 28%; record $2.76B in 2024); Just Auto (2025 net income $3.79B); NPR (1.65M cars sold, profit down 46%).\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "tesla",
+  "regulatory credits",
+  "electric vehicles",
+  "emissions",
+  "carbon credits",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Tesla 2025 Form 10-K, Item 1: 'We earn tradable credits in the operation of our automotive business under various regulations.' 'We sell these credits globally to other regulated entities' 'who can use the credits to comply with emission standards and other regulatory requirements.'",
+  "carboncredits.com, Jan 2026: 2025 regulatory credit revenue by quarter Q1 $595M, Q2 $439M, Q3 $417M, Q4 $542M; 'down 28%' from 2024; 'a record $2.76 billion from credit sales' in 2024",
+  "2025 credits = $595M + $439M + $417M + $542M = $1,993M (shown as $1.99B)",
+  "Just Auto, Jan 2026: net income attributable to common stockholders 'decreased 46% to $3.79bn'",
+  "Share of profit = $1,993M / $3,790M = 52.6% (more than half)",
+  "NPR, Jan 28 2026: 'Tesla sold 1.65 million'; 'Tesla's profit dropped 46% year over year'"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🚗",
+   "tag": "$1.99",
+   "pill": "BILLION IN CREDITS",
+   "stamp": "OVER HALF",
+   "hi": [
+    "$1.99 billion",
+    "half"
+   ],
+   "lines": [
+    "In 2025, Tesla made $1.99 billion selling regulatory credits.",
+    "That's over half of its entire profit."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "HOW CREDITS WORK",
+   "cards": [
+    {
+     "emoji": "⚡",
+     "label": "TESLA EARNS THEM"
+    },
+    {
+     "emoji": "🏭",
+     "label": "OTHERS BUY THEM"
+    }
+   ],
+   "hi": [
+    "earns",
+    "buy"
+   ],
+   "lines": [
+    "Here's how credits work.",
+    "Selling electric cars earns Tesla tradable credits.",
+    "Companies that miss emissions rules buy them."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "CREDIT SALES",
+    "value": "$1.99B",
+    "num": 1.993
+   },
+   "whole": {
+    "label": "NET INCOME",
+    "value": "$3.79B",
+    "num": 3.79
+   },
+   "verdict": "MORE THAN HALF",
+   "hi": [
+    "$1.99",
+    "$3.79"
+   ],
+   "lines": [
+    "Credit sales: $1.99 billion.",
+    "Net income: $3.79 billion.",
+    "More than half."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "CREDITS ARE SHRINKING",
+   "left": {
+    "value": "$2.76B",
+    "label": "2024",
+    "num": 2.76,
+    "emoji": "📈"
+   },
+   "right": {
+    "value": "$1.99B",
+    "label": "2025",
+    "num": 1.993,
+    "emoji": "📉"
+   },
+   "hi": [
+    "$2.76",
+    "28%"
+   ],
+   "lines": [
+    "In 2024, credits brought in a record $2.76 billion.",
+    "In 2025: $1.99 billion, down 28%."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "1.65 MILLION",
+    "label": "CARS SOLD IN 2025"
+   },
+   "ring": {
+    "value": "46%",
+    "label": "PROFIT DROP",
+    "pct": 46
+   },
+   "hi": [
+    "1.65 million",
+    "46%"
+   ],
+   "lines": [
+    "Tesla sold 1.65 million cars in 2025.",
+    "And its profit dropped 46%."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "⚡",
+   "card": "CREDITS",
+   "answer": "RULES BECAME INCOME",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "rules",
+    "fade"
+   ],
+   "lines": [
+    "Tesla turned rivals' emissions rules into income.",
+    "But as credits fade, the cars must carry the profit.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "id": "ul015_banks_savings",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Your Bank Pays You 0.39%. Here's Why. #banks #business",
+ "description": "The average US savings account pays 0.39%, while bank credit cards charge over 22%. Here's how your deposit becomes the cheapest money a bank can get.\n\nSources: FDIC national savings rate via FRED (Nov 2026: 0.39%); Federal Reserve G.19 (Dec 7 2026: 22.36% on credit card accounts assessed interest, Q3 2026); FDIC Quarterly Banking Profile Q3 2026 (net income $84.8B, net interest margin 3.39%). Dollar examples are simple one-year interest on $10,000.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "banks",
+  "savings account",
+  "interest rates",
+  "credit card interest",
+  "personal finance",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "FRED, National Rate: Savings (SNDR, FDIC), Nov 2026: 0.39 percent (updated Nov 16 2026)",
+  "Federal Reserve G.19 Consumer Credit, Dec 7 2026, Q3 2026: commercial bank credit card plans, accounts assessed interest 22.36% (all accounts 21.19%)",
+  "FDIC Quarterly Banking Profile, Q3 2026 (Nov 24 2026): 'aggregate net income of $84.8 billion'; 'Industry net interest margin increased 7 basis points from the prior quarter to 3.39 percent'",
+  "Savings example: $10,000 x 0.39% = $39 a year. Card example: $10,000 x 22.36% = $2,236 a year (simple interest, no compounding)",
+  "Net interest margin 3.39% = about 3.39 cents of net interest a year per dollar of earning assets (loans and investments)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🏦",
+   "tag": "22%",
+   "pill": "SAVINGS PAY 0.39%",
+   "stamp": "ON CARDS",
+   "hi": [
+    "0.39%",
+    "22%"
+   ],
+   "lines": [
+    "The average US savings rate is just 0.39%.",
+    "On credit cards, banks charge over 22%."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "$10,000 FOR A YEAR",
+   "left": {
+    "value": "$39",
+    "label": "SAVINGS EARN",
+    "num": 39,
+    "emoji": "🐷"
+   },
+   "right": {
+    "value": "$2,236",
+    "label": "CARD COSTS",
+    "num": 2236,
+    "emoji": "💳"
+   },
+   "hi": [
+    "$39",
+    "$2,236"
+   ],
+   "lines": [
+    "Keep $10,000 in average savings for a year: you earn $39.",
+    "Owe $10,000 on a card: about $2,236 in interest."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🐷",
+   "stamp": "YOU LEND TO THE BANK",
+   "pill": "CHEAPEST MONEY",
+   "card": "YOUR DEPOSIT",
+   "hi": [
+    "lend",
+    "cheapest"
+   ],
+   "lines": [
+    "Here's the twist: you lend to the bank.",
+    "Your deposit is its cheapest money, at 0.39%."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "$84.8 BILLION",
+    "label": "PROFIT IN 3 MONTHS"
+   },
+   "ring": {
+    "value": "3.39%",
+    "label": "KEPT PER DOLLAR",
+    "pct": 3.39
+   },
+   "hi": [
+    "$84.8 billion",
+    "3.39"
+   ],
+   "lines": [
+    "US banks made $84.8 billion of profit in just 3 months.",
+    "On each dollar they lend or invest, they keep about 3.39 cents a year."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "WHY RATES STAY LOW",
+   "cards": [
+    {
+     "emoji": "🛋️",
+     "label": "FEW PEOPLE MOVE"
+    },
+    {
+     "emoji": "⛽",
+     "label": "CHEAP LOAN FUEL"
+    }
+   ],
+   "hi": [
+    "low",
+    "cheap"
+   ],
+   "lines": [
+    "So why do savings rates stay so low?",
+    "Few people bother to move their money.",
+    "And every dollar that stays is cheap fuel for loans."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🐷",
+   "card": "YOUR DEPOSIT",
+   "answer": "THE SPREAD IS THE BUSINESS",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "gap",
+    "spread"
+   ],
+   "lines": [
+    "A bank's core business is the gap between those two rates.",
+    "Your deposit is the cheap end of that spread.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

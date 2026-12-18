@@ -1,0 +1,148 @@
+{
+ "id": "ul020_trader_joes",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "How Trader Joe's Wins With Fewer Products #traderjoes #business",
+ "description": "Fortune found Trader Joe's carried about 4,000 products, roughly 80% under its own brand, while a typical grocery store can carry 50,000. Fewer items sell faster, so it buys in bulk at deep discounts.\n\nSources: Fortune, Aug 2010, 'Inside the secret world of Trader Joe's' (about 4,000 SKUs vs 50,000; about 80% Trader Joe's brand; estimated $1,750 of sales per square foot, more than double Whole Foods; 10 peanut butters vs about 40; buying in large quantities for deep discounts; no slotting fees).\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "trader joes",
+  "grocery",
+  "private label",
+  "retail",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Fortune, Aug 23 2010, 'Inside the secret world of Trader Joe's': 'Its stores sell an estimated $1,750 in merchandise per square foot, more than double Whole Foods''",
+  "Same article: 'Typical grocery stores can carry 50,000 stock-keeping units, or SKUs; Trader Joe's sells about 4,000 SKUs, and about 80% of the stock bears the Trader Joe's brand.'",
+  "Same article: 'With the greater turnover on a smaller number of items, Trader Joe's can buy large quantities and secure deep discounts.'",
+  "Same article: Trader Joe's 'pays on time and doesn't mess with extra charges for advertising, couponing, or slotting fees'",
+  "50,000 / 4,000 = 12.5 (over 12 times)",
+  "Same article: peanut butter example, Trader Joe's sells 10 varieties versus about 40 SKUs at a typical supermarket"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🛒",
+   "tag": "$1750",
+   "stamp": "DOUBLE",
+   "hi": [
+    "$1,750",
+    "double"
+   ],
+   "lines": [
+    "Fortune estimated Trader Joe's sold $1,750 of goods per square foot.",
+    "That's more than double Whole Foods."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "left": {
+    "value": "4,000",
+    "label": "TRADER JOE'S",
+    "num": 4000,
+    "emoji": "🛒"
+   },
+   "right": {
+    "value": "50,000",
+    "label": "TYPICAL STORE",
+    "num": 50000,
+    "emoji": "🏬"
+   },
+   "hi": [
+    "4,000",
+    "50,000"
+   ],
+   "lines": [
+    "Trader Joe's carried about 4,000 products.",
+    "A typical grocery store can carry 50,000. Over 12 times more."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "4,000",
+    "label": "PRODUCTS"
+   },
+   "ring": {
+    "value": "80%",
+    "label": "ITS OWN BRAND",
+    "pct": 80
+   },
+   "hi": [
+    "80%",
+    "own brand"
+   ],
+   "lines": [
+    "And of those 4,000 products,",
+    "about 80% carried its own brand."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "FEWER ITEMS",
+   "cards": [
+    {
+     "emoji": "📦",
+     "label": "BUYS IN BULK"
+    },
+    {
+     "emoji": "🏷️",
+     "label": "DEEP DISCOUNTS"
+    }
+   ],
+   "hi": [
+    "bulk",
+    "discounts"
+   ],
+   "lines": [
+    "Fewer items means each one sells faster.",
+    "So it buys in bulk,",
+    "and secures deep discounts from suppliers."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🥜",
+   "stamp": "PEANUT BUTTER",
+   "pill": "ONLY 10 KINDS",
+   "card": "ABOUT 40",
+   "hi": [
+    "10",
+    "40"
+   ],
+   "lines": [
+    "Take peanut butter.",
+    "Trader Joe's sold only 10 kinds. A typical supermarket, about 40."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🛒",
+   "card": "OWN BRAND",
+   "answer": "LESS CHOICE, MORE SALES",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "choice",
+    "sales"
+   ],
+   "lines": [
+    "No slotting fees for suppliers, and no endless shelves.",
+    "Its own brand and less choice drive more sales per foot.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

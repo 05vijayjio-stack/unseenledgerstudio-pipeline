@@ -1,0 +1,151 @@
+{
+ "id": "ul006_google_pays_apple",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Google Paid Apple $20 Billion in One Year. Why? #apple #business",
+ "description": "Court documents showed Google paid Apple $20 billion in 2022 just to be the default search engine on Safari. Here's why the most valuable setting on your phone is the default.\n\nSources: Bloomberg and Heise on unsealed court documents in US v. Google (May 2024: $20B in 2022; 36% revenue share; Microsoft's reported 90% offer); Judge Mehta's Aug 2024 ruling and Sept 2025 remedies (Yahoo Finance, Sept 3 2025). Per-day figure = $20B / 365.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "google",
+  "apple",
+  "safari",
+  "search",
+  "antitrust",
+  "default search",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Bloomberg, May 1 2024: Alphabet paid Apple '$20 billion in 2022' for Google to be the default search engine in Safari, per 'newly unsealed court documents'",
+  "Heise, May 2024: court filing refers to 'a sum of 20 billion US dollars in just one year - 2022'; a Google witness reportedly disclosed Apple receives 'a 36 percent share of Google's advertising revenue on Apple platforms'; Microsoft reportedly offered Apple a 90% revenue share to make Bing the default",
+  "9to5Mac, Aug 5 2024: Judge Mehta ruled Google's default search deal violates antitrust law; 'Google paid Apple $20 billion to be the default search engine in 2022'",
+  "Yahoo Finance, Sept 3 2025: Sept 2 2025 remedies ruling lets Google 'continue to make revenue-sharing payments to distribution partners', limited to one-year agreements",
+  "Per day: $20,000M / 365 = $54.8M (over $54 million a day)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🔍",
+   "tag": "$20",
+   "pill": "BILLION, IN ONE YEAR",
+   "stamp": "DEFAULT",
+   "hi": [
+    "$20 billion",
+    "default"
+   ],
+   "lines": [
+    "Court documents show Google paid Apple $20 billion in one year.",
+    "Just to be the default search on your iPhone."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "54 MILLION+",
+    "label": "DOLLARS A DAY"
+   },
+   "ring": {
+    "value": "36%",
+    "label": "OF THE AD REVENUE",
+    "pct": 36
+   },
+   "hi": [
+    "$54 million",
+    "36%"
+   ],
+   "lines": [
+    "That's over $54 million every single day.",
+    "Apple reportedly keeps 36% of Google's search ad revenue from Apple devices."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🍎",
+   "stamp": "NO SEARCH ENGINE",
+   "pill": "APPLE RENTS THE DOOR",
+   "card": "DEFAULT",
+   "hi": [
+    "search engine",
+    "default"
+   ],
+   "lines": [
+    "Apple doesn't even run its own search engine.",
+    "It rents out the door: the default setting."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "WHAT APPLE GETS",
+   "left": {
+    "value": "36%",
+    "label": "FROM GOOGLE",
+    "num": 36,
+    "emoji": "🔍"
+   },
+   "right": {
+    "value": "90%",
+    "label": "BING'S OFFER",
+    "num": 90,
+    "emoji": "🪟"
+   },
+   "hi": [
+    "36%",
+    "90%"
+   ],
+   "lines": [
+    "What Apple gets from Google: 36%.",
+    "Microsoft reportedly offered 90% to switch to Bing."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "WHY GOOGLE STILL PAYS",
+   "cards": [
+    {
+     "emoji": "📈",
+     "label": "MORE SEARCHES"
+    },
+    {
+     "emoji": "🚫",
+     "label": "RIVALS LOCKED OUT"
+    }
+   ],
+   "hi": [
+    "Google",
+    "locked out"
+   ],
+   "lines": [
+    "Apple still picked Google. So why does Google pay so much?",
+    "The default means more searches, and more ads sold.",
+    "And rivals like Bing stay locked out."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "📱",
+   "card": "DEFAULT",
+   "answer": "THE DEFAULT IS THE PRODUCT",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "judge",
+    "default"
+   ],
+   "lines": [
+    "A judge ruled the deal broke antitrust law, yet payments can continue.",
+    "On your phone, the default is the product.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

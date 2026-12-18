@@ -1,0 +1,149 @@
+{
+ "id": "ul018_arm_royalties",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Arm Barely Makes Chips, Yet Earns on Billions #arm #business",
+ "description": "Over 350 billion chips have shipped on Arm designs, yet Arm only just launched its first chip of its own. Here's how selling blueprints earns a 97.5% gross margin.\n\nSources: Arm fiscal 2026 results and shareholder letter (May 6 2026: revenue $4.92B; royalties $2.61B, up 21%; licensing $2.31B; GAAP gross margin 97.5%; over 350 billion chips shipped; over 22 million developers; first production silicon product).\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "arm",
+  "arm holdings",
+  "semiconductors",
+  "chips",
+  "royalties",
+  "licensing",
+  "business",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Arm newsroom, Q4 FYE26 results (May 2026): 'full-year revenue at $4.92 billion'; 'record full-year royalty revenue of $2.61 billion'; licensing 'yearly revenue at $2.31 billion'; 'over 350 billion chips shipped'",
+  "Arm FY2026 shareholder letter (Form 6-K Ex. 99.2, May 6 2026): 'Royalty revenue was $2.61 billion, up 21%'; 'licensing revenue was $2.31 billion, up 25%'; 'GAAP gross margin of 97.5%'; 'over 22 million developers'; Arm AGI CPU described as 'our first production silicon product'; cites 'higher royalty rates per chip, such as Armv9 architecture and Arm CSS'",
+  "Rounding: $2.31B shown as $2.3B, $2.61B shown as $2.6B (rounded down)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🧠",
+   "tag": "350",
+   "pill": "BILLION CHIPS",
+   "stamp": "BLUEPRINTS",
+   "hi": [
+    "350 billion",
+    "blueprint"
+   ],
+   "lines": [
+    "Over 350 billion chips have shipped on Arm designs.",
+    "Yet Arm barely makes chips. It sells the blueprint."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "FISCAL 2026",
+   "left": {
+    "value": "$2.3B",
+    "label": "LICENSE FEES",
+    "num": 2.31,
+    "emoji": "📜"
+   },
+   "right": {
+    "value": "$2.6B",
+    "label": "ROYALTIES",
+    "num": 2.61,
+    "emoji": "🪙"
+   },
+   "hi": [
+    "$2.3",
+    "$2.6"
+   ],
+   "lines": [
+    "In fiscal 2026, chip companies paid $2.3 billion in license fees.",
+    "Then $2.6 billion more in royalties, on chips they shipped."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "ARM GETS PAID TWICE",
+   "cards": [
+    {
+     "emoji": "📜",
+     "label": "FEE TO USE DESIGN"
+    },
+    {
+     "emoji": "📦",
+     "label": "ROYALTY PER CHIP"
+    }
+   ],
+   "hi": [
+    "twice",
+    "every chip"
+   ],
+   "lines": [
+    "So Arm gets paid twice.",
+    "First, a fee to use the design.",
+    "Then a royalty on every chip they ship."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "22 MILLION+",
+    "label": "DEVELOPERS"
+   },
+   "ring": {
+    "value": "97.5%",
+    "label": "GROSS MARGIN",
+    "pct": 97.5
+   },
+   "hi": [
+    "22 million",
+    "97.5%"
+   ],
+   "lines": [
+    "Over 22 million developers build on Arm.",
+    "Its gross margin, money left after direct costs: 97.5%."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "📱",
+   "stamp": "NEWER CHIPS PAY MORE",
+   "pill": "RATES ARE RISING",
+   "card": "ROYALTY RATE",
+   "hi": [
+    "more",
+    "rising"
+   ],
+   "lines": [
+    "And newer designs pay more per chip.",
+    "Arm says royalty rates per chip are rising."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🧠",
+   "card": "BLUEPRINT",
+   "answer": "OWN THE BLUEPRINT",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "factories",
+    "blueprint"
+   ],
+   "lines": [
+    "Chipmakers carry the factories and the risk.",
+    "Arm owns the blueprint, and collects on every chip.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

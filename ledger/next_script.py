@@ -14,6 +14,8 @@ repl = json.loads((root / "replace.json").read_text()) if (root / "replace.json"
 
 
 def pending(stem: str) -> bool:
+    if (root / "failed" / f"{stem}.json").exists():       # set aside by ledger/skip.py
+        return False
     rec = root / "uploads" / f"{stem}.json"
     if not rec.exists():
         return True

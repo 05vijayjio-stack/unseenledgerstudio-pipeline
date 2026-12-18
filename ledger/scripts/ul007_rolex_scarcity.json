@@ -1,0 +1,149 @@
+{
+ "id": "ul007_rolex_scarcity",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Why Rolex Makes Fewer Watches on Purpose #rolex #business",
+ "description": "Rolex made fewer watches two years running while raising prices three times in 12 months. Analysts call the shortage a strategy: scarcity buys pricing power.\n\nSources: Morgan Stanley and LuxeConsult estimate via Monochrome Watches (Feb 2026: about 1.1 million watches in 2025, down 2%); Vontobel via Boss Hunting (Feb 2026); Luxury Tribune (Dec 2025) on price rises; Morgan Stanley report via The Peak (July 2026) on market share and waiting lists.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "rolex",
+  "watches",
+  "business",
+  "scarcity",
+  "pricing power",
+  "luxury",
+  "shorts"
+ ],
+ "sources": [
+  "Monochrome Watches, 18 Feb 2026 (Morgan Stanley and LuxeConsult): 'we estimate that Rolex volumes were down -2% to 1.1m watches'; 'the first time in over 20 years that Rolex's volumes declined for two consecutive years'",
+  "Boss Hunting, 17 Feb 2026 (Vontobel): output fell a second straight year, 'most likely by design, as the brand prioritises scarcity and pricing power over incremental unit growth'; Rolex sales larger than the next five competitors combined",
+  "Luxury Tribune, 23 Dec 2025: Rolex raised prices 5% in January 2025 and 4% in May 2025; 'From 1 January 2026 ... increase its average prices by around 7% on the US market'",
+  "The Peak, 1 July 2026 (Morgan Stanley x LuxeConsult 2026 report): Rolex holds 'roughly one-third of the entire Swiss watch market by value'; 'Waiting lists and allocations are part and parcel of becoming a customer.'"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "⌚",
+   "tag": "×3",
+   "stamp": "BY DESIGN",
+   "hi": [
+    "fewer",
+    "3",
+    "design"
+   ],
+   "lines": [
+    "Rolex made fewer watches two years running, and hiked prices 3 times.",
+    "Analysts say the shortage is by design."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "THE PRICE HIKES",
+   "cards": [
+    {
+     "emoji": "📈",
+     "label": "UP 5%, THEN 4%"
+    },
+    {
+     "emoji": "🇺🇸",
+     "label": "UP 7% IN THE US"
+    }
+   ],
+   "hi": [
+    "5%",
+    "4%",
+    "7%"
+   ],
+   "tail": 0.8,
+   "lines": [
+    "Look at the price hikes.",
+    "Up 5% in January 2025, then 4% more in May.",
+    "Then up 7% in the US in January 2026."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "1.1M",
+    "label": "WATCHES IN 2025"
+   },
+   "ring": {
+    "value": "1 IN 3",
+    "label": "SWISS WATCH MARKET",
+    "pct": 33
+   },
+   "hi": [
+    "1.1",
+    "1 in 3"
+   ],
+   "lines": [
+    "Rolex made only about 1.1 million watches in 2025.",
+    "Yet it holds about 1 in 3 of the Swiss watch market, by value."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "SALES",
+   "left": {
+    "value": "1 BRAND",
+    "label": "ROLEX",
+    "num": 1.05,
+    "emoji": "⌚"
+   },
+   "right": {
+    "value": "NEXT 5",
+    "label": "COMBINED",
+    "num": 1.0,
+    "emoji": "🕰️"
+   },
+   "hi": [
+    "1 brand",
+    "combined"
+   ],
+   "lines": [
+    "In sales, 1 brand, Rolex, beats",
+    "the next 5 biggest brands combined."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "⌚",
+   "stamp": "WAITING LISTS",
+   "pill": "SCARCITY",
+   "card": "PRICING POWER",
+   "hi": [
+    "waiting",
+    "pricing power"
+   ],
+   "lines": [
+    "That's why buyers face waiting lists.",
+    "Scarcity is the product, and it buys pricing power."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "⌚",
+   "card": "SCARCITY",
+   "answer": "SCARCITY IS THE STRATEGY",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "waiting list",
+    "strategy"
+   ],
+   "lines": [
+    "Every waiting list makes the next price hike easier.",
+    "For Rolex, scarcity is the strategy, not a problem.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

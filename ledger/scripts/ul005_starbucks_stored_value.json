@@ -1,0 +1,152 @@
+{
+ "id": "ul005_starbucks_stored_value",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Starbucks Holds $1.68 Billion of Your Money #starbucks #business",
+ "description": "Starbucks owes its customers $1.68 billion in card balances and rewards, and pays no interest on it. Nearly $15 billion of its sales last year came through cards and Stars, and some balances are never spent at all.\n\nSources: Starbucks fiscal 2026 Form 10-K deferred revenue note (stored value cards and loyalty program $1,678.7M at Sep 27 2026; $14,995.1M recognized from card and Stars redemptions and breakage); Starbucks fiscal 2026 results (net revenues $37,910.6M); The Daily Economy, Oct 2026, citing the fiscal 2025 10-K (breakage over $200M). Share = 14,995.1 / 37,910.6.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "starbucks",
+  "gift card",
+  "stored value",
+  "business",
+  "float",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Starbucks fiscal 2026 Form 10-K (filed Nov 12 2026), deferred revenue note as shown on edgar.tools: stored value cards and loyalty program ending balance $1,678.7M at Sep 27 2026 ($1,751.7M at Sep 28 2025)",
+  "Same note: 'Revenue recognized - card and Stars redemptions and breakage' $(14,995.1)M in fiscal 2026",
+  "Starbucks Q4 and full fiscal year 2026 results (Oct 2026): consolidated net revenues $37,910.6M for the 52 weeks ended Sep 27 2026",
+  "Share = $14,995.1M / $37,910.6M = 39.6% (almost 40%)",
+  "Starbucks fiscal 2026 Form 10-K: 'revenues from Starbucks Cards are recognized upon redemption and not when cash is loaded onto the Starbucks Cards'",
+  "The Daily Economy, Oct 30 2026, citing Starbucks fiscal 2025 10-K: breakage of 'over $200 million' for company-operated stores plus $22 million through licensed stores",
+  "Sherwood News, Apr 23 2024: stored value is 'essentially an interest-free loan from the customer to the business'"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "☕",
+   "tag": "0%",
+   "stamp": "A FREE LOAN",
+   "hi": [
+    "$1.68",
+    "0%"
+   ],
+   "lines": [
+    "Starbucks holds $1.68 billion in card balances and rewards, and pays 0% interest.",
+    "It's basically an interest-free loan from you."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "💳",
+   "stamp": "YOU PAY FIRST",
+   "pill": "COFFEE COMES LATER",
+   "card": "STARBUCKS CARD",
+   "hi": [
+    "first",
+    "later"
+   ],
+   "lines": [
+    "Here's the trick: you pay first.",
+    "You load your Starbucks card or app, and the coffee comes later."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "NOT REVENUE YET",
+   "cards": [
+    {
+     "emoji": "🧾",
+     "label": "STARBUCKS OWES YOU"
+    },
+    {
+     "emoji": "☕",
+     "label": "COUNTS WHEN SPENT"
+    }
+   ],
+   "hi": [
+    "owes",
+    "spent"
+   ],
+   "lines": [
+    "That money is not revenue yet.",
+    "When you load it, Starbucks owes you.",
+    "It only counts as sales once it's spent."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "CARDS AND STARS",
+    "value": "$14.99B",
+    "num": 14.995
+   },
+   "whole": {
+    "label": "TOTAL REVENUE",
+    "value": "$37.9B",
+    "num": 37.91
+   },
+   "verdict": "ALMOST 40%",
+   "hi": [
+    "$14.99",
+    "40%"
+   ],
+   "lines": [
+    "Last year, $14.99 billion of sales came through cards and Stars.",
+    "Out of $37.9 billion in total revenue.",
+    "That's almost 40%."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "left": {
+    "value": "$0",
+    "label": "INTEREST PAID",
+    "num": 0.0,
+    "emoji": "🏦"
+   },
+   "right": {
+    "value": "$200 M+",
+    "label": "NEVER SPENT",
+    "num": 0.2,
+    "emoji": "🫥"
+   },
+   "hi": [
+    "$0",
+    "never"
+   ],
+   "lines": [
+    "Interest Starbucks pays on your balance: $0.",
+    "And in 2025, over $200 million on cards was never spent."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "☕",
+   "card": "YOUR BALANCE",
+   "answer": "YOU FUND THE COFFEE SHOP",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "fund",
+    "balance"
+   ],
+   "lines": [
+    "Customers pay early, and Starbucks holds the cash for free.",
+    "Your balance helps fund the coffee shop.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

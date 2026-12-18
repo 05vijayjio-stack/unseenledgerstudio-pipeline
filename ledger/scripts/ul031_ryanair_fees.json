@@ -1,0 +1,148 @@
+{
+ "id": "ul031_ryanair_fees",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "How Ryanair Really Makes Money (Not Fares) #ryanair #business",
+ "description": "Ryanair's extras brought in more than double its entire profit last year. Low fares fill 94% of its seats, and paid extras add nearly half again on top of the average fare.\n\nSources: Ryanair FY26 results (year to March 2026): 208.4M passengers, revenue EUR 15.54bn, scheduled revenue EUR 10.56bn, ancillary revenue EUR 4.99bn (EUR 24 per passenger), profit after tax EUR 2.26bn; average fare EUR 50.60 and 94% load factor via TravelExtra.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "ryanair",
+  "airlines",
+  "business",
+  "fees",
+  "low cost",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "Ryanair FY26 results release, 18 May 2026: 'Traffic grew 4% to 208.4m'; 'Group revenue rose 11% to €15.54bn'; 'Scheduled revenue increased 14% to €10.56bn'; 'Ancillary revenue rose 6% to €4.99bn (€24 per pax)'; 'record full-year (FY26) PAT of €2.26bn (pre-exceptional)'",
+  "TravelExtra, 18 May 2026: average fare €50.60; ancillary revenue €24 per passenger; load factor 94%",
+  "Extras vs profit = 4.99 / 2.26 = 2.21 (more than double)",
+  "Extras share of revenue = 4.99 / 15.54 = 32.1%; tickets = 10.56 / 15.54 = 68.0%",
+  "Extras per passenger vs fare = 24 / 50.60 = 47% (nearly half)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "✈️",
+   "tag": "×2",
+   "stamp": "JUST BAIT",
+   "hi": [
+    "2 times",
+    "profit"
+   ],
+   "lines": [
+    "Ryanair's extras bring in over 2 times its entire profit.",
+    "The cheap fare is just the bait."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "208.4M",
+    "label": "PASSENGERS"
+   },
+   "ring": {
+    "value": "94%",
+    "label": "SEATS FILLED",
+    "pct": 94
+   },
+   "hi": [
+    "208.4",
+    "94%"
+   ],
+   "lines": [
+    "Last year, 208.4 million passengers flew Ryanair.",
+    "94% of its seats were filled."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "REVENUE",
+   "left": {
+    "value": "68%",
+    "label": "TICKETS",
+    "num": 68.0,
+    "emoji": "🎟️"
+   },
+   "right": {
+    "value": "32%",
+    "label": "EXTRAS",
+    "num": 32.1,
+    "emoji": "🧳"
+   },
+   "hi": [
+    "68%",
+    "32%"
+   ],
+   "lines": [
+    "Tickets brought in about 68% of revenue.",
+    "Extras brought in about 32%."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🧳",
+   "stamp": "NEARLY HALF",
+   "pill": "ON TOP OF THE FARE",
+   "card": "EXTRAS",
+   "hi": [
+    "nearly half",
+    "extras"
+   ],
+   "lines": [
+    "The average passenger pays nearly half again in extras.",
+    "On top of the fare, extras do the heavy lifting."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "THE PLAYBOOK",
+   "cards": [
+    {
+     "emoji": "🏷️",
+     "label": "LOW FARES"
+    },
+    {
+     "emoji": "💰",
+     "label": "PAID EXTRAS"
+    }
+   ],
+   "hi": [
+    "low fares",
+    "paid extras"
+   ],
+   "tail": 0.8,
+   "lines": [
+    "Here's the playbook.",
+    "Low fares keep the seats full.",
+    "Then paid extras turn full planes into profit."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "✈️",
+   "card": "EXTRAS",
+   "answer": "THE FARE IS BAIT",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "cheap seats",
+    "bait"
+   ],
+   "lines": [
+    "Ryanair sells cheap seats so it can sell everything else.",
+    "The fare is bait. The extras are the business.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

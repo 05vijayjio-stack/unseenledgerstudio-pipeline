@@ -1,0 +1,148 @@
+{
+ "id": "ul002_mcdonalds_real_estate",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "McDonald's Is Secretly a Landlord #mcdonalds #business",
+ "description": "About 95% of McDonald's restaurants are run by franchisees who pay it rent and a cut of sales. In 2025 that franchise side earned almost 10 times the margin of the restaurants McDonald's runs itself.\n\nSources: McDonald's 2025 Form 10-K (45,356 restaurants, about 95% franchised; franchised margins $13,930M vs company-operated margins $1,422M; owns about 56% of the land and 80% of the buildings in its consolidated markets). Ratio = 13,930 / 1,422.\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "mcdonalds",
+  "real estate",
+  "franchise",
+  "business",
+  "business model",
+  "money",
+  "shorts"
+ ],
+ "sources": [
+  "McDonald's Form 10-K for 2025 (filed Feb 2026): 'Of the 45,356 McDonald's restaurants at year-end 2025, approximately 95% were franchised'",
+  "McDonald's Form 10-K for 2025: revenues from franchised restaurants $16,548M; franchised margins $13,930M; company-owned and operated margins $1,422M; operating income $12,393M",
+  "McDonald's Form 10-K for 2025: franchise revenues include rent and royalties based on a percent of sales, plus initial fees",
+  "McDonald's Form 10-K for 2025: in its consolidated markets the Company 'owned approximately 56% of the land and approximately 80% of the buildings'",
+  "Ratio = $13,930M / $1,422M = 9.8 (almost 10 times)"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "🍔",
+   "tag": "RENT",
+   "pill": "NOT BURGERS",
+   "stamp": "SECRETLY A LANDLORD",
+   "hi": [
+    "rent",
+    "landlord"
+   ],
+   "lines": [
+    "McDonald's biggest profit isn't burgers. It's rent and royalties from franchisees.",
+    "Because McDonald's is secretly a landlord."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "45,356",
+    "label": "RESTAURANTS"
+   },
+   "ring": {
+    "value": "95%",
+    "label": "RUN BY FRANCHISEES",
+    "pct": 95
+   },
+   "hi": [
+    "45,356",
+    "95%"
+   ],
+   "lines": [
+    "It has 45,356 restaurants worldwide.",
+    "About 95% are run by franchisees, not McDonald's."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "FRANCHISEES PAY",
+   "cards": [
+    {
+     "emoji": "🏠",
+     "label": "RENT"
+    },
+    {
+     "emoji": "📊",
+     "label": "A CUT OF SALES"
+    }
+   ],
+   "hi": [
+    "rent",
+    "cut"
+   ],
+   "lines": [
+    "And those franchisees pay McDonald's twice.",
+    "First, rent on the restaurant.",
+    "Then royalties, a cut of their sales."
+   ],
+   "tail": 0.8
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "🏢",
+   "stamp": "IT OWNS THE PROPERTY",
+   "pill": "80% OF BUILDINGS",
+   "card": "LANDLORD",
+   "hi": [
+    "owns",
+    "80%"
+   ],
+   "lines": [
+    "In its main markets, McDonald's owns the property.",
+    "About 80% of the buildings, so it's the landlord."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "left": {
+    "value": "$1.4B",
+    "label": "OWN RESTAURANTS",
+    "num": 1.422,
+    "emoji": "🍟"
+   },
+   "right": {
+    "value": "$13.9B",
+    "label": "FRANCHISEES",
+    "num": 13.93,
+    "emoji": "🏠"
+   },
+   "hi": [
+    "$1.4",
+    "$13.9"
+   ],
+   "lines": [
+    "Running its own restaurants? A $1.4 billion margin.",
+    "Collecting from franchisees? $13.9 billion, almost 10 times more."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "🍔",
+   "card": "LANDLORD",
+   "answer": "THE BURGERS PAY THE RENT",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "rent",
+    "landlord"
+   ],
+   "lines": [
+    "Franchisees take the kitchen risk.",
+    "The burgers pay the rent, and McDonald's is the landlord.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}

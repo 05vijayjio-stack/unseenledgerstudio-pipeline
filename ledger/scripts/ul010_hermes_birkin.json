@@ -1,0 +1,168 @@
+{
+ "id": "ul010_hermes_birkin",
+ "module": "ledger",
+ "place": null,
+ "narrator": {
+  "tts": "kokoro",
+  "voice": "af_heart"
+ },
+ "title": "Why You Can't Just Buy a Birkin Bag #hermes #business",
+ "description": "Hermès bags are made start to finish by one craftsman, so supply grows slowly while demand keeps rising. That gap is why Hermès keeps 41 cents of operating profit from every dollar of sales.\n\nSources: Hermès 2025 full-year results (recurring operating margin 41.0%, leather goods up 13.1% at constant rates, 24th leather workshop, new sites planned to 2030); CBS 60 Minutes with Pierre-Alexis Dumas (Dec 2024).\n\nEmoji graphics: Twemoji, CC BY 4.0.",
+ "tags": [
+  "hermes",
+  "birkin",
+  "business",
+  "luxury",
+  "scarcity",
+  "pricing power",
+  "shorts"
+ ],
+ "sources": [
+  "CBS News / 60 Minutes, 15 Dec 2024: Pierre-Alexis Dumas: 'Whatever we have, we put on the shelf, and it goes'; on buying a Birkin: 'You'll have to wait.'; bags 'made from start to finish by a single craftsman'; a Kelly 'can take 20 hours to complete'; training center where '400 graduates a year are schooled in leatherwork'",
+  "Hermès International 2025 full-year results, 12 Feb 2026: recurring operating income EUR 6,569M, margin 41.0%; Leather Goods and Saddlery revenue up 13.1% at constant exchange rates; 24th workshop opened Sept 2025; planned openings Loupes (2026), Charleville-Mézières (2027), Colombelles (2028), Les Andelys (by 2030)",
+  "Workshops by 2030 = 24 + 4 planned = 28",
+  "41.0% margin = 41 cents of operating profit per 1 unit of sales"
+ ],
+ "scenes": [
+  {
+   "painter": "l_hook",
+   "emoji": "👜",
+   "tag": "SHELF",
+   "stamp": "YOU'LL WAIT",
+   "hi": [
+    "shelf",
+    "wait"
+   ],
+   "lines": [
+    "Hermès' boss on its bags: whatever we have, we put on the shelf, and it goes.",
+    "Want a Birkin? You'll have to wait."
+   ]
+  },
+  {
+   "painter": "l_brand",
+   "lines": [
+    "This is Unseen Ledger, where we follow the money."
+   ]
+  },
+  {
+   "painter": "l_cards",
+   "header": "HANDMADE",
+   "cards": [
+    {
+     "emoji": "✋",
+     "label": "ONE CRAFTSMAN"
+    },
+    {
+     "emoji": "⏱️",
+     "label": "20 HOURS"
+    }
+   ],
+   "hi": [
+    "one craftsman",
+    "20 hours"
+   ],
+   "tail": 0.8,
+   "lines": [
+    "Every bag is handmade.",
+    "Start to finish, by one craftsman.",
+    "A Kelly bag can take 20 hours."
+   ]
+  },
+  {
+   "painter": "l_stats",
+   "count": {
+    "value": "400",
+    "label": "TRAINED A YEAR"
+   },
+   "ring": {
+    "value": "13%",
+    "label": "LEATHER GROWTH",
+    "pct": 13.1
+   },
+   "hi": [
+    "400",
+    "13%"
+   ],
+   "lines": [
+    "Its school trains about 400 leather workers a year.",
+    "Yet leather goods sales still grew 13% last year."
+   ]
+  },
+  {
+   "painter": "l_bars",
+   "header": "WORKSHOPS",
+   "left": {
+    "value": "24",
+    "label": "IN 2025",
+    "num": 24,
+    "emoji": "🏭"
+   },
+   "right": {
+    "value": "28",
+    "label": "BY 2030",
+    "num": 28,
+    "emoji": "🏭"
+   },
+   "hi": [
+    "24",
+    "28"
+   ],
+   "lines": [
+    "In 2025, it opened leather workshop number 24.",
+    "Plans add just 4 more, to 28, by 2030."
+   ]
+  },
+  {
+   "painter": "l_flip",
+   "emoji": "👜",
+   "stamp": "MORE BUYERS THAN BAGS",
+   "pill": "THAT GAP",
+   "card": "PRICING POWER",
+   "hi": [
+    "buyers",
+    "pricing power"
+   ],
+   "lines": [
+    "So there are always more buyers than bags.",
+    "That gap is pricing power."
+   ]
+  },
+  {
+   "painter": "l_split",
+   "part": {
+    "label": "OPERATING PROFIT",
+    "value": "41¢",
+    "num": 41
+   },
+   "whole": {
+    "label": "EVERY SALE",
+    "value": "$1",
+    "num": 100
+   },
+   "hi": [
+    "41 cents",
+    "$1"
+   ],
+   "lines": [
+    "Hermès keeps 41 cents of operating profit",
+    "from every $1 of sales."
+   ]
+  },
+  {
+   "painter": "l_payoff",
+   "emoji": "👜",
+   "card": "BIRKIN",
+   "answer": "THE WAIT IS THE LUXURY",
+   "follow": "FOLLOW UNSEEN LEDGER",
+   "hi": [
+    "Birkin",
+    "luxury"
+   ],
+   "lines": [
+    "You can't just buy a Birkin, because Hermès can't just make more.",
+    "The wait is the luxury, and the margin.",
+    "Follow Unseen Ledger for more."
+   ]
+  }
+ ]
+}
