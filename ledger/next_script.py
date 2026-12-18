@@ -1,5 +1,6 @@
 """Print the next script in ledger/scripts that has no upload record yet, or whose live video the owner asked
 to replace with a corrected one (ledger/replace.json). Empty if none."""
+import contextlib
 import json
 import subprocess
 import sys
@@ -22,9 +23,25 @@ def pending(stem: str) -> bool:
     return stem in repl and json.loads(rec.read_text()).get("video_id") == repl[stem]["old"]
 
 
+def repeats(s: Path) -> bool:
+    """Before anything is rendered: does a posted or live video already tell this story? (owner 2026-12-18)"""
+    sys.path.insert(0, str(root))
+    import dupes
+    import skip
+    old = [repl[s.stem]["old"]] if s.stem in repl else []
+    title = json.loads(s.read_text()).get("title", "")
+    hit = dupes.duplicate_of(title, dupes.taken(exclude_stem=s.stem, exclude_ids=dupes.cleaned_ids() | set(old),
+                                                queued=False), stem=s.stem)
+    if hit:
+        with contextlib.redirect_stdout(sys.stderr):
+            skip.mark(s.stem, f'duplicate: already {hit["where"]} as {hit["id"]} ("{hit["title"]}")')
+        return True
+    return False
+
+
 for s in sorted((root / "scripts").glob("*.json")):
     if want and s.stem != want:
         continue
-    if want or pending(s.stem):
+    if want or (pending(s.stem) and not repeats(s)):
         print(s.stem)
         break

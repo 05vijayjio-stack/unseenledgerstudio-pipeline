@@ -129,6 +129,49 @@ def cleanup(yt, record_dir: str) -> None:
         persist(done_f, "Unseen Ledger: record cleanup")
 
 
+def channel_videos(yt) -> list[dict]:
+    """Every video on the signed-in channel, newest first: [{id, title}]."""
+    ch = yt.channels().list(part="contentDetails", mine=True).execute()["items"][0]
+    pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    out, token = [], None
+    for _ in range(20):                                   # up to 1,000 videos
+        r = yt.playlistItems().list(part="snippet", playlistId=pl, maxResults=50, pageToken=token).execute()
+        out += [{"id": i["snippet"]["resourceId"]["videoId"], "title": i["snippet"]["title"]}
+                for i in r.get("items", [])]
+        token = r.get("nextPageToken")
+        if not token:
+            break
+    return out
+
+
+def repeats_live(yt, record_dir: str, stem: str, title: str, old_id) -> bool:
+    """Right before an upload, check the live channel for a video telling the same story (owner 2026-12-18: no
+    duplicate videos). Saves the channel's list in RECORD_DIR/uploads/_channel_videos.json, which the queue and the
+    refill check before anything is written or rendered. Only for record folders that carry dupes.py."""
+    if not (Path(record_dir) / "dupes.py").exists():
+        return False
+    sys.path.insert(0, str(Path(record_dir).resolve()))
+    import dupes
+    try:
+        vids = channel_videos(yt)
+    except Exception as e:                                # noqa: BLE001 - the list is a check, not the upload
+        print(f"channel list unavailable ({e}); using the saved list")
+    else:
+        snap = Path(record_dir) / "uploads" / "_channel_videos.json"
+        snap.parent.mkdir(parents=True, exist_ok=True)
+        snap.write_text(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "videos": vids},
+                                   indent=1, ensure_ascii=False))
+        persist(snap, "Unseen Ledger: save the channel's video list")
+    skip_ids = dupes.cleaned_ids() | ({old_id} if old_id else set())
+    hit = dupes.duplicate_of(title, dupes.taken(exclude_stem=stem, exclude_ids=skip_ids, queued=False), stem=stem)
+    if not hit:
+        return False
+    import skip
+    skip.mark(stem, f'duplicate: already {hit["where"]} as {hit["id"]} ("{hit["title"]}")')
+    print(f"{stem}: not uploaded, the channel already has this story ({hit['id']})")
+    return True
+
+
 def main(req_path: str, render_dir: str, record_dir: str) -> int:
     req = json.loads(Path(req_path).read_text())
     vid_id = req["id"]
@@ -174,6 +217,8 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
         print(f"refusing: token is not for {want_channel}")
         return 2
     cleanup(yt, record_dir)
+    if repeats_live(yt, record_dir, stem, meta.get("title", ""), old_id):
+        return 0
 
     blobby = BLOBBY in norm(want_channel)
     mfk = True if blobby else bool(meta.get("made_for_kids", False))

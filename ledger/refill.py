@@ -29,6 +29,9 @@ import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dupes  # noqa: E402  no duplicate topics (ledger/dupes.py)
+
 ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
 STATE = ROOT / "refill_state.json"
@@ -598,6 +601,10 @@ def write_one(entry: dict, f: dict, tpl: str, deadline: float) -> dict | None:
             return None
         fix_fields(s, entry, f, sheet, sid, tpl)
         probs = house_problems(s) + number_problems(s, sheet, years)
+        dup = dupes.duplicate_of(s.get("title", ""), dupes.taken(exclude_stem=sid, exclude_ids=dupes.cleaned_ids()))
+        if dup:
+            probs.append(f'the title repeats a video that is already {dup["where"]} ("{dup["title"]}"): '
+                         "tell a different story with a different title")
         if not probs:
             path.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n")
             probs = engine_problems(path)
@@ -672,6 +679,11 @@ def main() -> int:
         if tk in covered or tk in tickers or state.get(tk, {}).get("tries", 0) >= MAX_TRIES or state.get(tk, {}).get("skip"):
             continue
         rec = state.setdefault(tk, {"tries": 0})
+        # before any SEC call or draft: is this company already the subject of a queued, posted or live video?
+        hit = dupes.company_taken([entry["name"], entry["match"], tk], dupes.taken(exclude_ids=dupes.cleaned_ids()))
+        if hit:
+            rec.update(skip=True, why=f'already {hit["where"]}: {hit["title"]}')
+            continue
         if tk not in cik_of:
             rec.update(skip=True, why="ticker not in the SEC list")
             continue
