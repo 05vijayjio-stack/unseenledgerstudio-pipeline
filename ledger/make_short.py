@@ -409,6 +409,22 @@ def location_gate(script: dict) -> None:
         print(f'rule 21 note: "{pl["name"]}" is not in the title; put it there wherever it fits', flush=True)
 
 
+def ensure_fonts():
+    """Install the bundled Inter fonts for fontconfig before anything is drawn. Without them cairo silently
+    falls back to a wider font, so text overflows its boxes (first Actions run, 2026-12-18)."""
+    import shutil
+    here = Path(__file__).resolve().parent / "fonts"
+    dest = Path.home() / ".fonts"
+    if not all((dest / f.name).exists() for f in here.glob("*.otf")):
+        dest.mkdir(parents=True, exist_ok=True)
+        for f in here.glob("*.otf"):
+            shutil.copy(f, dest / f.name)
+        subprocess.run(["fc-cache", "-f"], check=False)
+    got = subprocess.run(["fc-match", "Inter:weight=black"], capture_output=True, text=True).stdout
+    if "Inter" not in got:
+        raise SystemExit(f"Inter font not available to cairo (fc-match gave {got.strip()!r})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
@@ -418,6 +434,7 @@ def main():
     ap.add_argument("--layout-check", action="store_true",
                     help="no audio or video: silent timing, draw every 3rd frame, exit 3 with the first layout problem")
     a = ap.parse_args()
+    ensure_fonts()
     if a.layout_check:
         os.environ["SHORTS_TTS"] = "silent"
     out = Path(a.out)
