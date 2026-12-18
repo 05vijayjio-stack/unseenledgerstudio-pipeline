@@ -71,12 +71,73 @@ def split_sentences(text: str) -> list[str]:
     return [p.strip() for p in parts if p.strip()]
 
 
+_ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
+        "seventeen eighteen nineteen".split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def num_words(n: int) -> str:
+    """Whole number -> words, the way a narrator says it (1500 -> one thousand five hundred)."""
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("-" + _ONES[n % 10] if n % 10 else "")
+    if n < 1000:
+        return _ONES[n // 100] + " hundred" + (" " + num_words(n % 100) if n % 100 else "")
+    for size, word in ((10**12, "trillion"), (10**9, "billion"), (10**6, "million"), (1000, "thousand")):
+        if n >= size:
+            return num_words(n // size) + " " + word + (" " + num_words(n % size) if n % size else "")
+    return str(n)
+
+
+def _decimal_words(whole: str, frac: str) -> str:
+    return num_words(int(whole)) + " point " + " ".join(_ONES[int(d)] for d in frac)
+
+
+_SCALE = {"k": "thousand", "thousand": "thousand", "m": "million", "million": "million", "b": "billion",
+          "bn": "billion", "billion": "billion", "t": "trillion", "trillion": "trillion"}
+
+
+def _money(m: re.Match) -> str:
+    whole, frac, scale, plus = m.group(1), m.group(2), (m.group(3) or "").lower(), m.group(4)
+    pre = "over " if plus else ""
+    if scale:                                       # $9.2 billion -> nine point two billion dollars
+        amt = _decimal_words(whole, frac.rstrip("0")) if frac and frac.strip("0") else num_words(int(whole))
+        return f"{pre}{amt} {_SCALE[scale]} dollars"
+    dollars, cents = int(whole), int((frac or "0").ljust(2, "0")[:2])
+    if cents == 0:
+        return pre + ("a dollar" if dollars == 1 else num_words(dollars) + " dollars")
+    if dollars == 0:
+        return pre + ("a cent" if cents == 1 else num_words(cents) + " cents")
+    c = num_words(cents) if cents >= 10 else "oh " + num_words(cents)
+    return pre + ("a dollar " + c if dollars == 1 else num_words(dollars) + " " + c)   # $4.99 -> four ninety-nine
+
+
+MONEY = re.compile(r"\$\s?(\d+)(?:\.(\d+))?(?:\s?(thousand|million|billion|trillion|bn|[kKmMbBtT])\b)?(\+)?")
+
+
 def speakable(text: str) -> str:
-    """Small fixes so numbers and symbols are read the way a person would say them."""
-    t = text.replace("%", " percent").replace("&", " and ").replace("~", "about ")
+    """Numbers and symbols the way a person says them out loud: $1.50 -> a dollar fifty, $9.2 billion -> nine
+    point two billion dollars, 92.3% -> ninety-two point three percent (owner, 2026-12-18: "it's dollar fifty")."""
+    t = text.replace("&", " and ").replace("~", "about ")
     t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
+    t = re.sub(r"(\d),(\d{3})", r"\1\2", t)
+    t = MONEY.sub(_money, t)
+    t = re.sub(r"\b(the|this|that|its|their|our|your|a|an) a dollar\b", r"\1 dollar", t, flags=re.I)  # this $1.50 hot dog
+    t = re.sub(r"\b(\d+)\.(\d+)", lambda m: _decimal_words(m.group(1), m.group(2)), t)
+    t = t.replace("%", " percent")
     t = t.replace("km", " kilometers") if re.search(r"\d\s?km\b", t) else t
     return re.sub(r"\s+", " ", t).strip()
+
+
+def speech_problems(spoken: str) -> list[str]:
+    """What a listener would hear wrong: a currency sign or a raw decimal left for the voice to guess at."""
+    bad = []
+    if "$" in spoken:
+        bad.append("currency sign")
+    if re.search(r"\d\.\d", spoken):
+        bad.append("raw decimal")
+    return bad
 
 
 def _trim(a: np.ndarray) -> np.ndarray:

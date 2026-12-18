@@ -73,7 +73,7 @@ def pause_after(text: str) -> float:
     return 0.16
 
 
-def narrate(script: dict, cache: Path):
+def narrate(script: dict, cache: Path, spoken_log: list | None = None):
     cache.mkdir(parents=True, exist_ok=True)
     scenes, pieces, t = [], [], 0.0
     nar = script.get("narrator") or {}             # per-Short narrator (voice test); default is the channel voice
@@ -85,7 +85,12 @@ def narrate(script: dict, cache: Path):
         last_pause = 0.0
         for grp in utterances(sc["lines"]):
             text = " ".join(sc["lines"][i].strip() for i in grp)
-            key = hashlib.sha1(f"{n_voice or tts.VOICE}|{n_engine}|{tts.EDGE_VOICE}|{tts.SPEED}|{os.environ.get('SHORTS_TTS', tts.ENGINE)}|{text}".encode()).hexdigest()[:16]
+            said = tts.speakable(text)
+            if tts.speech_problems(said):
+                raise SystemExit(f"speech check: {tts.speech_problems(said)} in {said!r}")
+            if spoken_log is not None:
+                spoken_log.append(said)
+            key = hashlib.sha1(f"{n_voice or tts.VOICE}|{n_engine}|{tts.EDGE_VOICE}|{tts.SPEED}|{os.environ.get("SHORTS_TTS", tts.ENGINE)}|{said}".encode()).hexdigest()[:16]
             f = cache / f"{key}.npy"
             if f.exists():
                 a = np.load(f)
@@ -223,6 +228,9 @@ def _env(n, a, d):
     return np.minimum(1, x / max(a, 1e-4)) * np.exp(-x / d)
 
 
+NO_SFX = {"whoosh", "swoosh", "paint"}           # owner 2026-12-18: "the swoosh sound should be stopped"
+
+
 def sfx(name: str, rng) -> np.ndarray:
     if name.startswith("bell"):
         f = (988, 784, 659)[int(name[-1]) % 3]
@@ -234,6 +242,8 @@ def sfx(name: str, rng) -> np.ndarray:
         n = int(SR * 0.09)
         x = np.arange(n) / SR
         return 0.25 * np.sin(2 * np.pi * (500 * x + 5000 * x * x)) * _env(n, 0.003, 0.03)
+    if name in NO_SFX:
+        raise ValueError(f"{name} sound is switched off for good (owner, 2026-12-18)")
     if name in ("paint", "whoosh"):
         n = int(SR * (0.30 if name == "paint" else 0.42))
         noise = rng.standard_normal(n).astype(np.float32)
@@ -313,8 +323,7 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
     seag = np.convolve(seag, np.ones(SR // 4) / (SR // 4), mode="same")
     fx = np.zeros(n, np.float32)
     seen = {}
-    for sc in scenes[1:]:
-        cues.append((sc["start"] - 0.18, "whoosh"))
+    cues[:] = [c for c in cues if c[1] not in NO_SFX]  # no swoosh on scene changes or reveals
     for at, name in sorted(cues):
         if name in seen and at - seen[name] < 0.12:
             continue
@@ -323,6 +332,7 @@ def mix(voice, total, scenes, cues, out: Path) -> Path:
         i = max(0, int(at * SR))
         seg = fx[i:i + len(s)]
         seg += s[:len(seg)].astype(np.float32)
+    (out / "sfx.json").write_text(json.dumps(sorted({n for _, n in cues})))
     total_mix = voice * 1.0 + sea * 0.10 * seag + fx      # no music bed (owner's rule)
     raw = out / "mix_raw.wav"
     write_wav(raw, total_mix / max(1e-6, np.max(np.abs(total_mix))) * 0.9)
@@ -443,7 +453,9 @@ def main():
     location_gate(script)
     load_topic(script)
     t0 = time.time()
-    scenes, total, voice = narrate(script, out / "tts_cache")
+    spoken = []
+    scenes, total, voice = narrate(script, out / "tts_cache", spoken)
+    (out / "spoken.json").write_text(json.dumps(spoken, indent=1))
     n_frames = int(math.ceil(total * FPS))
     env = talk_envelope(voice, n_frames)
     chunks = caption_chunks(scenes)

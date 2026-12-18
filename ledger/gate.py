@@ -1,6 +1,8 @@
 """Fail the build unless the render passed every quality check (Shorts length, loudness, no black frames,
-steady 30 fps with even timing, audio and video the same length)."""
+steady 30 fps with even timing, audio and video the same length, no swoosh sound, every amount spoken
+as words: "a dollar fifty", never "one point five zero")."""
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -29,6 +31,16 @@ durs = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=durati
 durs = [float(x) for x in durs if x]
 if len(durs) != 2 or abs(durs[0] - durs[1]) > 0.1:
     problems.append(f"audio and video lengths differ {durs}")
+sfx_file, spoken_file = d / "sfx.json", d / "spoken.json"
+if not sfx_file.exists() or not spoken_file.exists():
+    problems.append("missing sfx.json or spoken.json")
+else:
+    swoosh = [n for n in json.loads(sfx_file.read_text()) if n in ("whoosh", "swoosh", "paint")]
+    if swoosh:
+        problems.append(f"swoosh sound in the mix {swoosh}")
+    for line in json.loads(spoken_file.read_text()):
+        if "$" in line or re.search(r"\d\.\d", line):
+            problems.append(f"amount not spoken as words: {line!r}")
 print(json.dumps(q, indent=1))
 if problems:
     print("QUALITY GATE FAILED:", "; ".join(problems))

@@ -77,8 +77,15 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
     vid_id = req["id"]
     want_channel = req.get("channel", "Blobby World")
     privacy = channel_privacy(record_dir, want_channel)
-    record = Path(record_dir) / "uploads" / f"{Path(req_path).stem}.json"
-    if record.exists():
+    stem = Path(req_path).stem
+    record = Path(record_dir) / "uploads" / f"{stem}.json"
+    repl_file = Path(record_dir) / "replace.json"
+    repl = json.loads(repl_file.read_text()) if repl_file.exists() else {}
+    old_id = None
+    if record.exists() and stem in repl and json.loads(record.read_text()).get("video_id") == repl[stem]["old"]:
+        old_id = repl[stem]["old"]                   # owner asked to replace this live video with the new render
+        print(f"{vid_id}: replacing {old_id} with the corrected render")
+    if record.exists() and not old_id:
         rec = json.loads(record.read_text())
         if privacy == "public" and rec.get("privacy") != "public":
             # uploaded before the owner chose public posting: publish it now
@@ -134,12 +141,24 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
            "title": got["snippet"]["title"], "privacy": st.get("privacyStatus"),
            "made_for_kids": st.get("madeForKids"), "upload_status": st.get("uploadStatus")}
     print(json.dumps(out, indent=1))
+    if old_id:
+        out["replaced"] = old_id
     record.parent.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(out, indent=1))
     if out["privacy"] != privacy:
         print(f"YouTube set this video to {out['privacy']}, not {privacy} "
               "(an unverified Google API project keeps uploads private)")
+        if old_id:
+            print(f"kept the old video {old_id} because the new one is not {privacy}")
         return 3
+    if old_id:                                       # only once the new one is up and public
+        yt.videos().delete(id=old_id).execute()
+        gone = not yt.videos().list(part="id", id=old_id).execute().get("items")
+        out["old_deleted"] = gone
+        record.write_text(json.dumps(out, indent=1))
+        print(f"old video {old_id} deleted: {gone}")
+        if not gone:
+            return 3
     return 0
 
 
