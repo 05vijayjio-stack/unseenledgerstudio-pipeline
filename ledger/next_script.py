@@ -57,7 +57,8 @@ def order(stems: list[str]) -> list[str]:
             rest.remove(nxt)
             recent = (recent + [rank.type_of(nxt)])[-2:]
         import experiments                               # best match to the planned test/best arms first
-        return first + experiments.prefer(out)
+        import quality                                   # a script graded under the pass mark posts last
+        return first + experiments.prefer(quality.last_if_weak(out))
     except Exception as e:                               # noqa: BLE001 - never block the day's Short
         print(f"ranking order skipped: {e}", file=sys.stderr)
         return stems

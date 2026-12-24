@@ -78,6 +78,8 @@ def score_videos(videos: dict, today: dt.date | None = None) -> list[dict]:
     all_views = statistics.median(v["views"] for v in pub) or 1
     pcts = [v["avg_view_pct"] for v in pub if v.get("avg_view_pct")]
     med_pct = statistics.median(pcts) if pcts else None
+    spv = [v["subs_gained"] / max(v["views"], 1) for v in pub if "subs_gained" in v]
+    med_spv = statistics.median(spv) if spv and statistics.median(spv) > 0 else None
     for v in pub:
         d = dt.date.fromisoformat(v["published"])
         near = [w["views"] for w in pub if w["id"] != v["id"]
@@ -85,7 +87,11 @@ def score_videos(videos: dict, today: dt.date | None = None) -> list[dict]:
         base = statistics.median(near) if len(near) >= 3 else all_views
         v["rel_views"] = round(v["views"] / max(base, 1), 3)
         v["rel_retention"] = round(v["avg_view_pct"] / med_pct, 3) if med_pct and v.get("avg_view_pct") else 1.0
-        v["score"] = round(v["rel_views"] * v["rel_retention"], 3)
+        # subscribers gained per 1,000 views vs the channel median (revenue engine: subscribers unlock the Partner
+        # Program); 1 until the analytics key allows it, kept between 0.5 and 2 so one lucky Short can't decide
+        v["rel_subs"] = (round(min(2.0, max(0.5, (v["subs_gained"] / max(v["views"], 1)) / med_spv)), 3)
+                         if med_spv and "subs_gained" in v else 1.0)
+        v["score"] = round(v["rel_views"] * v["rel_retention"] * v["rel_subs"], 3)
         v["type"] = type_of(v["script"])
     return pub
 

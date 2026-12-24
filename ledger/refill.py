@@ -677,6 +677,11 @@ def refresh_ranking() -> list[Path]:
         extra = experiments.main()
     except Exception as e:                                   # noqa: BLE001
         log("experiments skipped:", e)
+    try:                       # heartbeat, health score with its fixes, revenue progress (ledger/health.py)
+        import health
+        extra += health.main()
+    except Exception as e:                                   # noqa: BLE001
+        log("health check skipped:", e)
     return [p for p in (rank.OUT, rank.STATS, ROOT / "uploads" / "_stats_daily.json", *extra) if p.exists()]
 
 

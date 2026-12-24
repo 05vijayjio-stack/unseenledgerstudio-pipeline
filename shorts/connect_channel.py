@@ -77,7 +77,7 @@ def main() -> int:
     items = yt.channels().list(part="snippet", mine=True).execute().get("items", [])
     got = items[0]["snippet"]["title"] if items else ""
     norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
-    if norm(got) != norm(a.channel):
+    if norm(a.channel) not in norm(got):          # "Unseen Ledger" matches the renamed "Unseen Ledger Studio"
         raise SystemExit(f"Signed in as channel '{got}', not '{a.channel}'. Run again and pick the {a.channel} channel.")
     name = "YT_TOKEN_" + re.sub(r"[^A-Z0-9]", "_", a.channel.upper())
     subprocess.run(["gh", "secret", "set", name, "-R", a.repo], input=creds.to_json(), text=True, check=True)
