@@ -671,7 +671,13 @@ def refresh_ranking() -> list[Path]:
         rank.main()
     except Exception as e:                                   # noqa: BLE001
         log("ranking skipped:", e)
-    return [p for p in (rank.OUT, rank.STATS, ROOT / "uploads" / "_stats_daily.json") if p.exists()]
+    extra = []
+    try:                       # each factor tested on its own; picks the next Short's arms (ledger/experiments.py)
+        import experiments
+        extra = experiments.main()
+    except Exception as e:                                   # noqa: BLE001
+        log("experiments skipped:", e)
+    return [p for p in (rank.OUT, rank.STATS, ROOT / "uploads" / "_stats_daily.json", *extra) if p.exists()]
 
 
 def main() -> int:

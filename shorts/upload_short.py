@@ -13,6 +13,7 @@ Env: YT_TOKEN_JSON (Blobby World sign-in); ALL_SECRETS (the repo secrets as JSON
 holding YT_TOKEN_<CHANNEL> for every other channel, set by shorts/connect_channel.py).
 """
 import json
+import re
 import os
 import subprocess
 import sys
@@ -68,6 +69,14 @@ def channel_privacy(record_dir: str, channel: str) -> str:
     return "private"
 
 
+def experiment_next(record_dir: str) -> dict:
+    f = Path(record_dir) / "uploads" / "_experiment_next.json"
+    try:
+        return json.loads(f.read_text()) if f.exists() else {}
+    except ValueError:
+        return {}
+
+
 def publish_time(record_dir: str, channel: str, now=None):
     """UTC publishAt string when the channel's policy file sets "publish_et" (e.g. "12:00"): today at that US Eastern
     time, or None when that time is less than 15 minutes away or already past (then the video goes public at once).
@@ -78,6 +87,9 @@ def publish_time(record_dir: str, channel: str, now=None):
     pol = json.loads(f.read_text())
     if norm(pol.get("channel", "")) != norm(channel) or not pol.get("publish_et"):
         return None
+    nxt = experiment_next(record_dir)       # the slot being tested (ledger/experiments.py) wins over the default
+    if re.fullmatch(r"\d{1,2}:\d{2}", str(nxt.get("publish_et", ""))):
+        pol["publish_et"] = nxt["publish_et"]
     import datetime as dt
     from zoneinfo import ZoneInfo
     et = ZoneInfo("America/New_York")
@@ -276,6 +288,9 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
            "made_for_kids": st.get("madeForKids"), "upload_status": st.get("uploadStatus")}
     if when:
         out["publish_at"] = st.get("publishAt") or when
+    nxt = experiment_next(record_dir)
+    if nxt:
+        out["experiment"] = {k: nxt.get(k) for k in ("short", "test_factor", "want", "publish_et", "voice")}
     print(json.dumps(out, indent=1))
     if old_id:
         out["replaced"] = old_id

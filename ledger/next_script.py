@@ -56,7 +56,8 @@ def order(stems: list[str]) -> list[str]:
             out.append(nxt)
             rest.remove(nxt)
             recent = (recent + [rank.type_of(nxt)])[-2:]
-        return first + out
+        import experiments                               # best match to the planned test/best arms first
+        return first + experiments.prefer(out)
     except Exception as e:                               # noqa: BLE001 - never block the day's Short
         print(f"ranking order skipped: {e}", file=sys.stderr)
         return stems
@@ -69,5 +70,13 @@ if want:
 else:
     for stem in order([st for st in scripts if pending(st)]):
         if not repeats(scripts[stem]):
+            try:   # the planned voice (ledger/experiments.py) becomes this Short's narrator
+                nxt = json.loads((root / "uploads" / "_experiment_next.json").read_text())
+                s = json.loads(scripts[stem].read_text())
+                if nxt.get("voice") and (s.get("narrator") or {}).get("voice") != nxt["voice"]:
+                    s["narrator"] = {"tts": "kokoro", "voice": nxt["voice"]}
+                    scripts[stem].write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n")
+            except (OSError, ValueError):
+                pass
             print(stem)
             break
