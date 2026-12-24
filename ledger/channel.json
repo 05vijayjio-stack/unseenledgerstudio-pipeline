@@ -1,5 +1,7 @@
 {
  "channel": "Unseen Ledger",
  "privacy": "public",
- "why": "Owner's standing choice, 2026-12-18: post Unseen Ledger Shorts publicly as soon as every render check passes, no preview."
+ "why": "Owner's standing choice, 2026-12-18: post Unseen Ledger Shorts publicly as soon as every render check passes, no preview.",
+ "publish_et": "12:00",
+ "publish_why": "2026-12-24: built at 5 AM ET, goes public at 12:00 PM ET when more US viewers scroll (was posted public at about 5 AM)."
 }

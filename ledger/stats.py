@@ -99,9 +99,15 @@ def main() -> int:
     now = dt.datetime.now(dt.timezone.utc)
     subs = int(ch["statistics"].get("subscriberCount", 0))
     OUT.parent.mkdir(parents=True, exist_ok=True)
+    # a recorded upload that is no longer on the channel (removed outside the pipeline, e.g. the Costco Short
+    # e-yJ8AT03os, gone by 2026-12-23): listed here so it is seen; never re-posted automatically
+    missing = {vid: stem for vid, stem in stem_of.items() if vid not in vids}
+    if missing:
+        print("recorded but no longer on the channel:", missing)
     OUT.write_text(json.dumps({"checked": now.strftime("%Y-%m-%d %H:%MZ"),
                                "source": "YouTube Data API + YouTube Analytics API",
-                               "retention": status, "subscribers": subs, "videos": vids}, indent=1) + "\n")
+                               "retention": status, "subscribers": subs, "missing_from_channel": missing,
+                               "videos": vids}, indent=1) + "\n")
     try:
         daily = json.loads(DAILY.read_text()) if DAILY.exists() else {}
     except ValueError:

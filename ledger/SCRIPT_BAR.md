@@ -14,6 +14,7 @@ make sense to folks while being very interesting".
 4. **Sharp, plain lines.** Short lines (about 12 words or fewer), one idea each, no jargon without a plain
    explanation in the same line. If a line doesn't move the story, cut it.
 5. **Strong hook.** The first line is a surprising quote, number or contradiction, said in the first 3 seconds.
+   The hook raises the question; it never answers it. The reveal waits until after the brand line (about second 8).
 6. **Spoken like a person.** Money is written "$1.50" and the engine says "a dollar fifty"; the build fails if
    any spoken line still has a currency sign or a raw decimal. No swoosh or whoosh sound effects.
-7. **Under 60 seconds**, every on-screen word said in its own scene (rule 23), checks run automatically.
+7. **About 30 seconds** (75-90 spoken words, 2026-12-24), every on-screen word said in its own scene (rule 23), checks run automatically.

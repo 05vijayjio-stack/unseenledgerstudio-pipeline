@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent
 SCRIPTS = ROOT / "scripts"
 STATE = ROOT / "refill_state.json"
 LOW, PER_RUN, MAX_TRIES = 10, 3, 2
+WORDS = (70, 95)   # spoken words per Short, checked as 70-95, asked for as 75-90 (about 30 s; was 100-145)
 BUDGET_S = 15 * 60
 MODELS = ["openai/gpt-4.1", "openai/gpt-4o"]
 MODELS_URL = "https://models.github.ai/inference/chat/completions"
@@ -386,8 +387,9 @@ def house_problems(s: dict) -> list[str]:
         for t in screen_texts(x):
             if len(t) > 22:
                 p.append(f'scene {i + 1}: on-screen text too long (keep it 18 characters or fewer): "{t}"')
-    if not 100 <= words <= 145:
-        p.append(f"total spoken words {words}: keep it between 110 and 140 so the Short runs under 58 seconds")
+    lo, hi = WORDS
+    if not lo <= words <= hi:
+        p.append(f"total spoken words {words}: keep it between {lo + 5} and {hi - 5} so the Short runs about 30 seconds")
     t = s.get("title", "")
     if len(t) > 95 or "#business" not in t:
         p.append('title: under 90 characters, ending with "#<brand> #business"')
@@ -479,7 +481,8 @@ def parse_json(text: str) -> dict:
 def system_prompt() -> str:
     bar = (ROOT / "SCRIPT_BAR.md").read_text()
     brief = (ROOT / "WRITER_BRIEF.md").read_text()
-    example = (SCRIPTS / "ul003_delta_amex.json").read_text()
+    short = sorted(p for p in SCRIPTS.glob("*.json") if '"tightened"' in p.read_text())   # a ~30 s script, if any
+    example = (short[0] if short else SCRIPTS / "ul003_delta_amex.json").read_text()
     return (f"You write scripts for Unseen Ledger, a faceless YouTube Shorts channel on business secrets for "
             f"business-minded viewers. Reply with one JSON object only: the script.\n\n{brief}\n\n# Quality bar\n{bar}\n\n"
             f"# Example of a finished script (copy its structure and tone, not its topic)\n{example}")
@@ -680,10 +683,15 @@ def main() -> int:
         log("no GH_MODELS_TOKEN secret, so no new scripts are written")
         commit(ranked, "Unseen Ledger: daily stats and story-type ranking [skip ci]")
         return 0
+    try:                       # cut the next queued scripts to about 30 seconds (ledger/tighten.py)
+        import tighten
+        ranked += tighten.main(start + 9 * 60)
+    except Exception as e:                                   # noqa: BLE001
+        log("tighten skipped:", e)
     waiting = pending_count()
     if waiting >= LOW:
         log(f"{waiting} scripts waiting, nothing to add")
-        commit(ranked, "Unseen Ledger: daily stats and story-type ranking [skip ci]")
+        commit(ranked, "Unseen Ledger: daily stats, story-type ranking, tightened scripts [skip ci]")
         return 0
     bank = json.loads((ROOT / "refill_bank.json").read_text())
     state = json.loads(STATE.read_text()) if STATE.exists() else {}

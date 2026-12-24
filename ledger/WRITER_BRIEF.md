@@ -15,9 +15,10 @@ id, title, description, tags, scenes. (module, place, narrator and sources are f
   products, rankings or rival comparisons.
 
 ## Writing
-- 7 or 8 scenes, 110-140 spoken words total. Lines 6-13 words, plain English, punchy, one idea each, no jargon
+- 7 or 8 scenes, 75-90 spoken words total (about 30 seconds; 2026-12-24: the 110-140 word Shorts held few viewers). Lines 6-13 words, plain English, punchy, one idea each, no jargon
   without a plain explanation in the same line. Every line earns its place.
-- Scene 1 `l_hook`: the most surprising figure or contradiction in the first line. Fields: emoji, tag (a short
+- Scene 1 `l_hook`: the most surprising figure or contradiction in the first line. Do not give away the answer
+  in scene 1: say the shocking fact and the question it raises; the reveal comes after scene 2, around second 8. Fields: emoji, tag (a short
   figure, at most 6 characters, like "$1.2B" or "92%"), pill (optional, short), stamp (2-3 words).
 - Scene 2 `l_brand` with exactly one line: "This is Unseen Ledger, where we follow the money."
 - Last scene `l_payoff`: emoji, card (2-3 words), answer (the strategic "why" in 3-5 words), "follow":
