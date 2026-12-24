@@ -316,6 +316,18 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
     return 0
 
 
+def weekly(record_dir: str) -> None:
+    """Unseen Ledger only: on Sunday (Monday catch-up) the week's Shorts become one long video (ledger/weekly.py).
+    It checks the time left in the job itself. Never fails the upload."""
+    script = Path(record_dir) / "weekly.py"
+    if not script.exists():
+        return
+    try:
+        subprocess.run([sys.executable, str(script)], timeout=40 * 60, check=False)
+    except Exception as e:                            # noqa: BLE001
+        print(f"weekly long video skipped: {e}")
+
+
 def refill(record_dir: str) -> None:
     """Unseen Ledger only: top up the script queue from SEC filings (ledger/refill.py). Never fails the upload."""
     script = Path(record_dir) / "refill.py"
@@ -333,4 +345,5 @@ if __name__ == "__main__":
     finally:
         if len(sys.argv) > 3:
             refill(sys.argv[3])
+            weekly(sys.argv[3])
     sys.exit(rc)
