@@ -223,6 +223,11 @@ def main(req_path: str, render_dir: str, record_dir: str) -> int:
         print(f"{vid_id}: already uploaded ({rec.get('video_id')}), skipping")
         return 0
 
+    if os.environ.get("GITHUB_ACTIONS") == "true" and BLOBBY not in norm(want_channel):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import token_health                          # dead key: one clear error, not an upload traceback
+        if token_health.gate(want_channel):
+            return 2
     video = Path(render_dir) / vid_id / f"{vid_id}.mp4"
     meta = json.loads((Path(render_dir) / vid_id / "metadata.json").read_text())
     if not video.exists():
